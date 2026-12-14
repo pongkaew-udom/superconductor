@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการค้นพบและวิวัฒนาการ (History & Timeline) - ตัวนำยวดยิ่ง (Superconductor)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- MathJax for equations -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060a14',
+                            900: '#0b1120',
+                            800: '#131c31',
+                            700: '#1e293b',
+                        },
+                        cyan: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        violet: {
+                            400: '#818cf8',
+                            500: '#6366f1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .bg-science-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(19, 28, 49, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(129, 140, 248, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-science-grid min-h-screen antialiased selection:bg-violet-400 selection:text-navy-950">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 fade-in">
+
+        <!-- ==================== ส่วนหัวเรื่อง (HERO SECTION) ==================== -->
+        <header class="glass-card rounded-3xl p-7 sm:p-10 border-l-4 border-l-violet-400 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-violet-400/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-violet-400/15 border border-violet-400/30 text-violet-400 text-xs font-semibold mb-4">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>หัวข้อที่ 02 • ประวัติการค้นพบและวิวัฒนาการ</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug mb-3">
+                ประวัติการค้นพบและวิวัฒนาการ <span class="text-violet-400">(History &amp; Timeline)</span>
+            </h1>
+            <p class="text-slate-300 font-body text-base sm:text-lg leading-relaxed">
+                เส้นทางการค้นคว้าตัวนำยวดยิ่งเริ่มต้นขึ้นเมื่อกว่าหนึ่งศตวรรษก่อน จากความพยายามทำก๊าซให้เป็นของเหลวที่อุณหภูมิใกล้ศูนย์สัมบูรณ์ สู่การปฏิวัติวงการวัสดุศาสตร์ด้วยการค้นพบเซรามิกตัวนำยวดยิ่งอุณหภูมิสูง และการแข่งขันวิจัยเพื่อไปให้ถึง <strong>"ตัวนำยวดยิ่งที่อุณหภูมิห้อง"</strong>
+            </p>
+        </header>
+
+        <!-- ==================== เส้นเวลาวิวัฒนาการ (TIMELINE SECTION) ==================== -->
+        <section class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-violet-400"></span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">เหตุการณ์สำคัญตามลำดับเวลา (1911 – ปัจจุบัน)</h2>
+                        <span class="text-xs text-slate-400 font-mono">เพิ่มเหตุการณ์ใหม่ได้ที่ตัวแปร const extraTimelineData</span>
+                    </div>
+                </div>
+                <!-- ตัวกรองยุคสมัย -->
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button onclick="filterTimeline('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-violet-500 text-navy-950 font-bold transition">ทั้งหมด</button>
+                    <button onclick="filterTimeline('classic')" data-filter="classic" class="filter-btn px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">ยุคคลาสสิก (Low-Tc)</button>
+                    <button onclick="filterTimeline('hightc')" data-filter="hightc" class="filter-btn px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">ยุคอุณหภูมิสูง (High-Tc)</button>
+                    <button onclick="filterTimeline('modern')" data-filter="modern" class="filter-btn px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">ยุคใหม่ &amp; ความดันสูง</button>
+                </div>
+            </div>
+
+            <!-- โครงสร้าง Timeline แนวตั้ง (มีข้อมูลหลักครบ + ส่วนที่เพิ่มใหม่ได้จาก extraTimelineData) -->
+            <div id="timeline-container" class="relative pl-6 sm:pl-10 border-l-2 border-violet-400/35 space-y-6 ml-2 sm:ml-4">
+
+                <!-- เหตุการณ์ที่ 1: 1911 -->
+                <div data-era="classic" class="timeline-item glass-card rounded-2xl p-6 relative hover:border-cyan-400/50 transition">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-navy-900"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-cyan-400/15 text-cyan-400 border border-cyan-400/30 font-mono">ค.ศ. 1911 • จุดเริ่มต้น</span>
+                        <span class="text-xs font-mono text-slate-400">ปรอท (Hg) • $T_c = 4.2\,\text{K}$</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">การค้นพบครั้งแรกของโลกโดย Heike Kamerlingh Onnes</h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        นักฟิสิกส์ชาวดัตช์ <strong>Heike Kamerlingh Onnes</strong> ที่มหาวิทยาลัยไลเดน (Leiden University) ประสบความสำเร็จในการทำฮีเลียมเหลวเป็นครั้งแรก และใช้หล่อเย็นลวดปรอทบริสุทธิ์ พบว่าที่อุณหภูมิ <strong>$4.2\,\text{K}$ ($-269^\circ\text{C}$)</strong> ความต้านทานไฟฟ้าของปรอทลดลงเหลือ <strong>ศูนย์อย่างฉับพลัน</strong> ผลงานนี้ทำให้เขาได้รับรางวัลโนเบลสาขาฟิสิกส์ในปี ค.ศ. 1913
+                    </p>
+                </div>
+
+                <!-- เหตุการณ์ที่ 2: 1933 -->
+                <div data-era="classic" class="timeline-item glass-card rounded-2xl p-6 relative hover:border-cyan-400/50 transition">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-navy-900"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-cyan-400/15 text-cyan-400 border border-cyan-400/30 font-mono">ค.ศ. 1933 • สมบัติแม่เหล็ก</span>
+                        <span class="text-xs font-mono text-slate-400">ดีบุก &amp; ตะกั่ว</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">การค้นพบปรากฏการณ์ไมส์เนอร์ (Meissner Effect)</h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        นักฟิสิกส์ชาวเยอรมัน <strong>Walther Meissner</strong> และ <strong>Robert Ochsenfeld</strong> ค้นพบว่าตัวนำยวดยิ่งไม่ได้เป็นเพียง "ตัวนำสมบูรณ์แบบ" เท่านั้น แต่ยังผลักเส้นแรงแม่เหล็กออกจากเนื้อวัสดุทั้งหมดเมื่อเข้าสู่สถานะตัวนำยวดยิ่ง ซึ่งกลายเป็นที่มาของเทคโนโลยีการลอยตัวด้วยแม่เหล็ก (Magnetic Levitation)
+                    </p>
+                </div>
+
+                <!-- เหตุการณ์ที่ 3: 1957 -->
+                <div data-era="classic" class="timeline-item glass-card rounded-2xl p-6 relative hover:border-sky-400/50 transition">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-navy-900"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-sky-400/15 text-sky-400 border border-sky-400/30 font-mono">ค.ศ. 1957 • คำอธิบายทางควอนตัม</span>
+                        <span class="text-xs font-mono text-slate-400">รางวัลโนเบล ค.ศ. 1972</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">ทฤษฎี BCS (Bardeen–Cooper–Schrieffer Theory)</h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        หลังจากรอคอยคำอธิบายทางทฤษฎีนานถึง 46 ปี <strong>John Bardeen, Leon Cooper และ Robert Schrieffer</strong> ได้เสนอทฤษฎีควอนตัมที่อธิบายว่า อิเล็กตรอนคู่หนึ่งสามารถจับคู่กันเป็น <strong>"คู่คูเปอร์ (Cooper Pairs)"</strong> ผ่านการสั่นของโครงผลึก (Phonons) ทำให้เคลื่อนที่ผ่านโลหะได้โดยไม่สูญเสียพลังงาน
+                    </p>
+                </div>
+
+                <!-- เหตุการณ์ที่ 4: 1986 -->
+                <div data-era="hightc" class="timeline-item glass-card rounded-2xl p-6 relative hover:border-violet-400/50 transition">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-violet-400 ring-4 ring-navy-900"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-violet-400/15 text-violet-400 border border-violet-400/30 font-mono">ค.ศ. 1986 • จุดเปลี่ยนครั้งใหญ่</span>
+                        <span class="text-xs font-mono text-slate-400">LBCO • $T_c = 35\,\text{K}$</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">การค้นพบตัวนำยวดยิ่งอุณหภูมิสูง (High-$T_c$ Cuprates)</h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        <strong>Georg Bednorz และ Alex Müller</strong> แห่งห้องปฏิบัติการ IBM เมืองซูริก ค้นพบสารประกอบเซรามิกกลุ่มคอปเปอร์ออกไซด์ (La-Ba-Cu-O) ที่เป็นตัวนำยวดยิ่งได้ที่อุณหภูมิ $35\,\text{K}$ ทำลายขีดจำกัดเดิมของโลหะบริสุทธิ์ และได้รับรางวัลโนเบลอย่างรวดเร็วในปีถัดมา (ค.ศ. 1987)
+                    </p>
+                </div>
+
+                <!-- เหตุการณ์ที่ 5: 1987 -->
+                <div data-era="hightc" class="timeline-item glass-card rounded-2xl p-6 relative hover:border-violet-400/50 transition">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-violet-400 ring-4 ring-navy-900"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-violet-400/15 text-violet-400 border border-violet-400/30 font-mono">ค.ศ. 1987 • ก้าวข้ามกำแพงไนโตรเจนเหลว</span>
+                        <span class="text-xs font-mono text-slate-400">YBCO • $T_c = 92\,\text{K}$</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">การสังเคราะห์สาร YBCO ($\text{YBa}_2\text{Cu}_3\text{O}_{7-x}$)</h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        ทีมวิจัยของ <strong>Paul Chu และ Maw-Kuen Wu</strong> ค้นพบสาร <strong>YBCO</strong> ที่มีอุณหภูมิวิกฤตสูงถึง <strong>$92\,\text{K}$ ($-181^\circ\text{C}$)</strong> ซึ่งสูงกว่าจุดเดือดของ <strong>ไนโตรเจนเหลว ($77\,\text{K}$)</strong> ทำให้สามารถหล่อเย็นด้วยไนโตรเจนเหลวที่มีราคาถูกและหาง่ายแทนฮีเลียมเหลวที่มีราคาแพงมากได้เป็นครั้งแรก
+                    </p>
+                </div>
+
+                <!-- เหตุการณ์ที่ 6: 2015 - ปัจจุบัน -->
+                <div data-era="modern" class="timeline-item glass-card rounded-2xl p-6 relative hover:border-emerald-400/50 transition">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-navy-900"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-400/15 text-emerald-400 border border-emerald-400/30 font-mono">ค.ศ. 2015 – ปัจจุบัน • พรมแดนใหม่</span>
+                        <span class="text-xs font-mono text-slate-400">Hydrides • ความดันสูงมาก</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">การวิจัยสารประกอบไฮไดรด์และตัวนำยวดยิ่งอุณหภูมิห้อง</h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        นักวิจัยค้นพบว่าสารประกอบไฮไดรด์ภายใต้ความดันมหาศาลระดับหลายล้านบรรยากาศ (เช่น $\text{H}_3\text{S}$ ที่ $203\,\text{K}$ และ $\text{LaH}_{10}$ ที่ $250\,\text{K}$ หรือ $-23^\circ\text{C}$) สามารถเป็นตัวนำยวดยิ่งได้ที่อุณหภูมิใกล้เคียงอุณหภูมิห้อง ปัจจุบันนักฟิสิกส์ทั่วโลกกำลังมุ่งเป้าไปที่การลดความดันใช้งานให้เหลือระดับความดันบรรยากาศปกติ
+                    </p>
+                </div>
+
+                <!-- พื้นที่สำหรับรายการ Timeline ที่เพิ่มเข้าไปใหม่จากตัวแปร const extraTimelineData -->
+                <div id="extra-timeline-list" class="space-y-6"></div>
+
+            </div>
+        </section>
+
+        <!-- ==================== กราฟแสดงพัฒนาการอุณหภูมิวิกฤต (Tc CHART) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-violet-400">Critical Temperature Evolution</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">กราฟพัฒนาการของอุณหภูมิวิกฤต ($T_c$) ตามยุคสมัย</h2>
+                </div>
+                <span class="text-xs font-mono text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded-lg border border-cyan-400/20">
+                    เส้นประสีฟ้า = จุดเดือดไนโตรเจนเหลว (77 K)
+                </span>
+            </div>
+
+            <div class="bg-navy-950/80 rounded-2xl p-4 sm:p-6 border border-slate-800">
+                <canvas id="tcChart" class="w-full h-72"></canvas>
+            </div>
+            <p class="text-xs text-slate-400 text-center">
+                *หมายเหตุ: วัสดุกลุ่ม Hydrides (เช่น $\text{LaH}_{10}$) มีค่า $T_c$ สูงใกล้เคียงอุณหภูมิห้อง แต่ต้องอยู่ภายใต้ความดันสูงมากกว่า 1.5 ล้านเท่าของความดันบรรยากาศ
+            </p>
+        </section>
+
+        <!-- ==================== หัวข้อและสื่อการเรียนรู้เพิ่มเติม (DYNAMIC LABS) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-400/20 space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-cyan-400"></span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">หัวข้อและสื่อการเรียนรู้เพิ่มเติม</h2>
+                </div>
+                <span class="text-xs text-slate-400 font-mono">อัปเดตผ่านตัวแปร const labs</span>
+            </div>
+            <div id="labs-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- รายการหัวข้อจะถูกสร้างอัตโนมัติจาก const labs -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // ==================== 1. ส่วนเพิ่มข้อมูล Timeline เพิ่มเติม (ใส่รายการใหม่ในอาเรย์นี้ได้เลย) ====================
+        // ข้อมูลเดิมทั้ง 6 เหตุการณ์อยู่ใน HTML ด้านบนครบแล้ว หากต้องการเพิ่มเหตุการณ์ใหม่ ให้เพิ่มออบเจ็กต์ใน extraTimelineData
+        // ตัวเลือก era: 'classic' | 'hightc' | 'modern'
+        // ตัวเลือก theme: 'cyan' | 'sky' | 'violet' | 'emerald'
+        const extraTimelineData = [
+            /* ตัวอย่างการเพิ่มเหตุการณ์ใหม่:
+            {
+                era: "modern",
+                theme: "emerald",
+                badge: "ค.ศ. 2024 • หัวข้อใหม่",
+                meta: "ชื่อวัสดุ • $T_c = ...\\,\\text{K}$",
+                title: "หัวข้อเหตุการณ์ที่ต้องการเพิ่ม",
+                description: "รายละเอียดของเหตุการณ์ที่ค้นพบ สามารถใส่แท็ก <strong>ตัวหนา</strong> หรือสมการ $T_c$ ได้"
+            }
+            */
+        ];
+
+        const timelineThemes = {
+            cyan: {
+                hoverBorder: "hover:border-cyan-400/50",
+                dot: "bg-cyan-400",
+                badge: "bg-cyan-400/15 text-cyan-400 border-cyan-400/30"
+            },
+            sky: {
+                hoverBorder: "hover:border-sky-400/50",
+                dot: "bg-sky-400",
+                badge: "bg-sky-400/15 text-sky-400 border-sky-400/30"
+            },
+            violet: {
+                hoverBorder: "hover:border-violet-400/50",
+                dot: "bg-violet-400",
+                badge: "bg-violet-400/15 text-violet-400 border-violet-400/30"
+            },
+            emerald: {
+                hoverBorder: "hover:border-emerald-400/50",
+                dot: "bg-emerald-400",
+                badge: "bg-emerald-400/15 text-emerald-400 border-emerald-400/30"
+            }
+        };
+
+        let currentFilter = 'all';
+
+        function renderExtraTimeline() {
+            const container = document.getElementById('extra-timeline-list');
+            if (!container) return;
+
+            if (extraTimelineData.length === 0) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+
+            container.classList.remove('hidden');
+            container.innerHTML = extraTimelineData.map(item => {
+                const style = timelineThemes[item.theme] || timelineThemes.emerald;
+                const hiddenClass = (currentFilter === 'all' || item.era === currentFilter) ? '' : 'hidden';
+                return `
+                    <div data-era="${item.era}" class="timeline-item glass-card rounded-2xl p-6 relative ${style.hoverBorder} transition ${hiddenClass}">
+                        <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full ${style.dot} ring-4 ring-navy-900"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-0.5 rounded-full text-xs font-bold ${style.badge} border font-mono">${item.badge}</span>
+                            <span class="text-xs font-mono text-slate-400">${item.meta}</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">${item.title}</h3>
+                        <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                            ${item.description}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([container]).catch(() => {});
+            }
+        }
+
+        // ฟังก์ชันกรองยุคสมัยใน Timeline (ครอบคลุมทั้งข้อมูลเดิมและข้อมูลที่เพิ่มใหม่)
+        function filterTimeline(era) {
+            currentFilter = era;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === era) {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-violet-500 text-navy-950 font-bold transition';
+                } else {
+                    btn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition';
+                }
+            });
+
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                if (era === 'all' || item.getAttribute('data-era') === era) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==================== 2. รายการหัวข้อเพิ่มเติม (เพิ่ม/แก้ไขหัวข้อได้ที่นี่) ====================
+        const labs = [
+            { title: "📚 บทความความรู้-1", url: "pk-m-2.html" }, 
+{ title: "📚 บทความความรู้-2", url: "pk-m-2.html" }
+        ];
+
+        function renderLabs() {
+            const container = document.getElementById('labs-container');
+            if (!container) return;
+            container.innerHTML = labs.map(item => `
+                <a href="${item.url}" class="group flex items-center justify-between p-4 rounded-2xl bg-navy-950/75 border border-slate-800 hover:border-cyan-400/60 hover:bg-navy-900 transition">
+                    <span class="font-sans font-semibold text-white group-hover:text-cyan-300 transition text-sm sm:text-base">
+                        ${item.title}
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-400 transition"></i>
+                </a>
+            `).join('');
+        }
+
+        // ==================== 3. วาดกราฟพัฒนาการอุณหภูมิวิกฤต (Tc) ด้วย HTML5 Canvas ====================
+        function drawTcChart() {
+            const canvas = document.getElementById('tcChart');
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const W = rect.width;
+            const H = rect.height;
+            const pad = { top: 28, right: 24, bottom: 44, left: 48 };
+            const chartW = W - pad.left - pad.right;
+            const chartH = H - pad.top - pad.bottom;
+
+            ctx.clearRect(0, 0, W, H);
+
+            const points = [
+                { year: "1911", label: "Hg (4.2K)", tc: 4.2, color: "#38bdf8" },
+                { year: "1954", label: "Nb3Sn (18K)", tc: 18, color: "#38bdf8" },
+                { year: "1973", label: "Nb3Ge (23K)", tc: 23.2, color: "#38bdf8" },
+                { year: "1986", label: "LBCO (35K)", tc: 35, color: "#818cf8" },
+                { year: "1987", label: "YBCO (92K)", tc: 92, color: "#818cf8" },
+                { year: "1993", label: "Hg-Ba-Ca-Cu-O (133K)", tc: 133, color: "#818cf8" },
+                { year: "2015", label: "H3S* (203K)", tc: 203, color: "#34d399" },
+                { year: "2019", label: "LaH10* (250K)", tc: 250, color: "#34d399" }
+            ];
+
+            const maxTc = 280;
+            const getX = (i) => pad.left + (i / (points.length - 1)) * chartW;
+            const getY = (tc) => pad.top + chartH - (tc / maxTc) * chartH;
+
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+            ctx.lineWidth = 1;
+            ctx.font = "11px Prompt, sans-serif";
+            ctx.fillStyle = "#94a3b8";
+            ctx.textAlign = "right";
+
+            [0, 50, 100, 150, 200, 250].forEach(val => {
+                const y = getY(val);
+                ctx.beginPath();
+                ctx.moveTo(pad.left, y);
+                ctx.lineTo(W - pad.right, y);
+                ctx.stroke();
+                ctx.fillText(val + " K", pad.left - 8, y + 4);
+            });
+
+            const ln2Y = getY(77);
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(pad.left, ln2Y);
+            ctx.lineTo(W - pad.right, ln2Y);
+            ctx.stroke();
+            ctx.fillStyle = "#38bdf8";
+            ctx.textAlign = "left";
+            ctx.fillText("ไนโตรเจนเหลว (77 K)", pad.left + 8, ln2Y - 6);
+            ctx.restore();
+
+            ctx.strokeStyle = "rgba(129, 140, 248, 0.65)";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            points.forEach((pt, i) => {
+                const x = getX(i);
+                const y = getY(pt.tc);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            points.forEach((pt, i) => {
+                const x = getX(i);
+                const y = getY(pt.tc);
+
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#0b1120";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = "#cbd5e1";
+                ctx.textAlign = "center";
+                ctx.font = "11px monospace";
+                ctx.fillText(pt.year, x, H - 16);
+
+                ctx.fillStyle = pt.color;
+                ctx.font = "600 10px Prompt, sans-serif";
+                const offsetY = (i % 2 === 0) ? -12 : -18;
+                ctx.fillText(pt.label, x, Math.max(16, y + offsetY));
+            });
+        }
+
+        window.addEventListener('load', () => {
+            renderExtraTimeline();
+            renderLabs();
+            drawTcChart();
+        });
+        window.addEventListener('resize', drawTcChart);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การประยุกต์ใช้ในโลกจริง (Real-World Applications) - ตัวนำยวดยิ่ง (Superconductor)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- MathJax for equations -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060a14',
+                            900: '#0b1120',
+                            800: '#131c31',
+                            700: '#1e293b',
+                        },
+                        cyan: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                        },
+                        violet: {
+                            400: '#818cf8',
+                            500: '#6366f1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .bg-science-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(19, 28, 49, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(52, 211, 153, 0.18);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-science-grid min-h-screen antialiased selection:bg-emerald-400 selection:text-navy-950">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 fade-in">
+
+        <!-- ==================== ส่วนหัวเรื่อง (HERO SECTION) ==================== -->
+        <header class="glass-card rounded-3xl p-7 sm:p-10 border-l-4 border-l-emerald-400 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-400/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-400 text-xs font-semibold mb-4">
+                <i class="fa-solid fa-train-subway"></i>
+                <span>หัวข้อที่ 04 • การประยุกต์ใช้ในโลกจริง</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug mb-3">
+                การประยุกต์ใช้ตัวนำยวดยิ่งในโลกจริง <span class="text-emerald-400">(Real-World Applications)</span>
+            </h1>
+            <p class="text-slate-300 font-body text-base sm:text-lg leading-relaxed">
+                คุณสมบัติ <strong>ความต้านทานไฟฟ้าเป็นศูนย์</strong> และ <strong>การสร้างสนามแม่เหล็กความเข้มสูงมาก</strong> ได้เปลี่ยนตัวนำยวดยิ่งจากปรากฏการณ์ในห้องทดลองให้กลายเป็นหัวใจสำคัญของเทคโนโลยีสมัยใหม่ ตั้งแต่เครื่องมือแพทย์ การคมนาคมความเร็วสูง ระบบโครงข่ายพลังงาน ดวงอาทิตย์เทียมฟิวชัน ไปจนถึงคอมพิวเตอร์ควอนตัม
+            </p>
+        </header>
+
+        <!-- ==================== ตัวกรองหมวดหมู่การใช้งาน ==================== -->
+        <section class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-emerald-400"></span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">4 สาขาหลักที่ขับเคลื่อนด้วยตัวนำยวดยิ่ง</h2>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button onclick="filterApps('all')" data-cat="all" class="app-filter px-3 py-1.5 rounded-lg bg-emerald-400 text-navy-950 font-bold transition">ทั้งหมด</button>
+                    <button onclick="filterApps('medical')" data-cat="medical" class="app-filter px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">การแพทย์</button>
+                    <button onclick="filterApps('transport')" data-cat="transport" class="app-filter px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">คมนาคม</button>
+                    <button onclick="filterApps('energy')" data-cat="energy" class="app-filter px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">พลังงาน &amp; ฟิวชัน</button>
+                    <button onclick="filterApps('science')" data-cat="science" class="app-filter px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">วิทยาศาสตร์ &amp; ควอนตัม</button>
+                </div>
+            </div>
+
+            <!-- กริดการ์ดการประยุกต์ใช้ -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- 1. เครื่อง MRI -->
+                <article data-category="medical" class="app-card glass-card rounded-2xl p-6 sm:p-7 hover:border-cyan-400/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+                                ด้านการแพทย์ (Medical)
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">เครื่องสแกน MRI (Magnetic Resonance Imaging)</h3>
+                        <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                            เครื่อง MRI มีลักษณะเป็น <strong>อุโมงค์แม่เหล็กทรงกระบอก</strong> ที่ใช้ขดลวดตัวนำยวดยิ่ง (เช่น $\text{NbTi}$) แช่ในฮีเลียมเหลวเพื่อสร้างสนามแม่เหล็กความเข้มสูงถึง <strong>$1.5$ – $3.0\,\text{Tesla}$</strong> เมื่อผู้ป่วยนอนเลื่อนเข้าไปในอุโมงค์ สนามแม่เหล็กและคลื่นวิทยุจะจัดเรียงโปรตอนในร่างกายและสร้างภาพถ่ายอวัยวะภายใน เช่น <strong>ภาพสแกนสมอง</strong> ที่มีความละเอียดสูงโดยไม่ต้องผ่าตัด
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>วัสดุหลัก: NbTi Alloy</span>
+                            <span class="text-cyan-400">สนามแม่เหล็ก: 1.5 – 7 T</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <a href="https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                <span>แหล่งข้อมูล: NIH / NIBIB (MRI Physics)</span>
+                            </a>
+                            <button onclick="selectLabTool('mri', true)" class="px-2.5 py-1 rounded-lg bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 font-semibold transition">
+                                ดูจำลองการทำงาน
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. รถไฟ Maglev -->
+                <article data-category="transport" class="app-card glass-card rounded-2xl p-6 sm:p-7 hover:border-emerald-400/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl">
+                                <i class="fa-solid fa-train-subway"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                                ด้านการคมนาคม (Transportation)
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">รถไฟความเร็วสูงพลังแม่เหล็ก (SCMaglev)</h3>
+                        <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                            รถไฟ <strong>SCMaglev</strong> ในประเทศญี่ปุ่นติดตั้งแม่เหล็กตัวนำยวดยิ่งบนตัวรถไฟเพื่อสร้างแรงผลักและแรงดึงกับขดลวดบนราง ทำให้ขบวนรถ <strong>ลอยตัวสูงจากรางประมาณ $10\,\text{cm}$</strong> ไร้แรงเสียดทานทางกล สามารถทำความเร็วสูงสุดได้กว่า <strong>$603\,\text{km/h}$</strong>
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>ความเร็วสถิติโลก: 603 km/h</span>
+                            <span class="text-emerald-400">ระยะลอยตัว: ~10 cm</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <a href="https://global.jr-central.co.jp/en/company/about_us/maglev.html" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                <span>แหล่งข้อมูล: JR Central (SCMaglev)</span>
+                            </a>
+                            <button onclick="selectLabTool('maglev', true)" class="px-2.5 py-1 rounded-lg bg-emerald-400/15 hover:bg-emerald-400/25 text-emerald-300 font-semibold transition">
+                                ดูจำลองการทำงาน
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. สายส่งไฟฟ้าและกักเก็บพลังงาน -->
+                <article data-category="energy" class="app-card glass-card rounded-2xl p-6 sm:p-7 hover:border-amber-400/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                                ด้านพลังงาน (Energy &amp; Grid)
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">สายส่งไฟฟ้าตัวนำยวดยิ่ง (ส่งไกลขึ้น สถานีแปลงไฟน้อยลง)</h3>
+                        <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                            สายเคเบิลตัวนำยวดยิ่ง (High-$T_c$ Cables) มีความต้านทานเป็นศูนย์ จึงไม่เกิดแรงดันตกและความร้อนสูญเสีย ทำให้ <strong>ส่งกระแสไฟฟ้ากำลังสูงไปได้ระยะทางไกลมากขึ้น</strong> โดย <strong>ลดจำนวนสถานีไฟฟ้าย่อย (Substations) และหม้อแปลงเพิ่ม-ลดแรงดันระหว่างทางลงได้มาก</strong> พร้อมระบบ SMES ช่วยกักเก็บพลังงานสำรอง
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>หล่อเย็นด้วย: ไนโตรเจนเหลว (77 K)</span>
+                            <span class="text-amber-400">ลดสถานีแปลงไฟ: สูงสุด 50–70%</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <a href="https://www.energy.gov/oe/superconductivity-electric-grid" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                <span>แหล่งข้อมูล: U.S. Dept. of Energy</span>
+                            </a>
+                            <button onclick="selectLabTool('smes', true)" class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 font-semibold transition">
+                                ดูจำลองการทำงาน
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. ดวงอาทิตย์เทียม (เตาปฏิกรณ์นิวเคลียร์ฟิวชัน Tokamak) -->
+                <article data-category="energy" class="app-card glass-card rounded-2xl p-6 sm:p-7 hover:border-orange-400/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-400/15 border border-orange-400/30 flex items-center justify-center text-orange-400 text-xl">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-400/15 text-orange-300 border border-orange-400/30">
+                                พลังงานสะอาดแห่งอนาคต (Fusion)
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">ดวงอาทิตย์เทียม: เตาปฏิกรณ์ฟิวชัน (Tokamak / ITER)</h3>
+                        <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                            เตาปฏิกรณ์นิวเคลียร์ฟิวชัน หรือ <strong>"ดวงอาทิตย์เทียม" (Artificial Sun)</strong> เช่น โครงการ ITER และ EAST ใช้ขดลวดแม่เหล็กตัวนำยวดยิ่งขนาดยักษ์สร้าง <strong>กรงสนามแม่เหล็กรูปโดนัท (Toroidal Magnetic Field)</strong> เพื่อกักเก็บพลาสมาอุณหภูมิสูงถึง <strong>$150$ ล้านองศาเซลเซียส</strong> ให้ลอยอยู่กลางห้องสุญญากาศโดยไม่สัมผัสผนังเตา
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>อุณหภูมิพลาสมา: 150 ล้าน °C</span>
+                            <span class="text-orange-400">หล่อเย็นแม่เหล็ก: 4.5 K</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <a href="https://www.iter.org/machine/magnets" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:text-orange-300 font-semibold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                <span>แหล่งข้อมูล: ITER Organization</span>
+                            </a>
+                            <button onclick="selectLabTool('fusion', true)" class="px-2.5 py-1 rounded-lg bg-orange-400/15 hover:bg-orange-400/25 text-orange-300 font-semibold transition">
+                                ดูจำลองการทำงาน
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. เครื่องเร่งอนุภาค LHC -->
+                <article data-category="science" class="app-card glass-card rounded-2xl p-6 sm:p-7 hover:border-violet-400/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-violet-400/15 border border-violet-400/30 flex items-center justify-center text-violet-400 text-xl">
+                                <i class="fa-solid fa-atom"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-violet-400/15 text-violet-300 border border-violet-400/30">
+                                วิทยาศาสตร์ขั้นสูง (Particle Physics)
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">เครื่องเร่งอนุภาค LHC (เปลี่ยนทิศทางลำอนุภาคความเร็วสูง)</h3>
+                        <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                            เครื่องชนอนุภาคขนาดใหญ่ <strong>LHC ที่ CERN</strong> ใช้แม่เหล็กไดโพลตัวนำยวดยิ่ง (Superconducting Dipole Magnets) กว่า 1,200 ชุด สร้างแรงแม่เหล็กโลเรนตซ์เพื่อ <strong>ดัดและเปลี่ยนทิศทางลำอนุภาคโปรตอนที่วิ่งด้วยความเร็ว $99.9999991\%$ ของความเร็วแสง</strong> ให้โค้งไปตามอุโมงค์วงแหวนยาว $27\,\text{km}$ และพุ่งชนกันอย่างแม่นยำ
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>อุณหภูมิทำงาน LHC: 1.9 K</span>
+                            <span class="text-violet-400">สนามแม่เหล็กดัดวิถี: 8.3 Tesla</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <a href="https://home.cern/science/engineering/pulling-together-superconducting-electromagnets" target="_blank" rel="noopener noreferrer" class="text-violet-400 hover:text-violet-300 font-semibold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                <span>แหล่งข้อมูล: CERN (Superconducting Magnets)</span>
+                            </a>
+                            <button onclick="selectLabTool('lhc', true)" class="px-2.5 py-1 rounded-lg bg-violet-400/15 hover:bg-violet-400/25 text-violet-300 font-semibold transition">
+                                ดูจำลองการทำงาน
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. คอมพิวเตอร์ควอนตัม -->
+                <article data-category="science" class="app-card glass-card rounded-2xl p-6 sm:p-7 hover:border-sky-400/50 transition flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                                เทคโนโลยีแห่งอนาคต (Quantum Tech)
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">คอมพิวเตอร์ควอนตัม (Superconducting Quantum Computing)</h3>
+                        <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                            ชิปควอนตัมชั้นนำของโลก (Google, IBM) สร้างหน่วยประมวลผล <strong>Qubit</strong> จากวงจรตัวนำยวดยิ่งที่มีโครงสร้าง <strong>รอยต่อโจเซฟสัน (Josephson Junction)</strong> ทำงานในตู้แช่แบบเจือจางที่อุณหภูมิ <strong>$0.015\,\text{K}$ ($15\,\text{mK}$)</strong> เพื่อรักษาสถานะซ้อนทับทางควอนตัม (Superposition)
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>Josephson Junction: Al / AlOx / Al</span>
+                            <span class="text-sky-400">อุณหภูมิชิป: ~15 mK</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-3">
+                                <a href="https://quantum.ibm.com/docs/guides/hardware-overview" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-semibold inline-flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    <span>IBM Quantum</span>
+                                </a>
+                                <a href="https://quantumai.google/hardware" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-semibold inline-flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    <span>Google AI</span>
+                                </a>
+                            </div>
+                            <button onclick="selectLabTool('quantum', true)" class="px-2.5 py-1 rounded-lg bg-sky-400/15 hover:bg-sky-400/25 text-sky-300 font-semibold transition">
+                                ดูจำลองการทำงาน
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==================== Interactive Simulation Lab: จำลองระบบหล่อเย็นและการทำงานของเครื่องมือ ==================== -->
+        <section id="interactive-lab-section" class="glass-card rounded-3xl p-6 sm:p-8 border border-emerald-400/25 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Interactive Engineering &amp; Cryogenic Lab</span>
+                    <h2 id="lab-main-title" class="text-xl sm:text-2xl font-bold text-white">จำลองระบบหล่อเย็นและการวิ่งของรถไฟ SCMaglev</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="toggle-cooling-btn" onclick="toggleLabCooling()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400 text-navy-950 hover:bg-emerald-300 transition flex items-center gap-2">
+                        <i class="fa-solid fa-snowflake"></i>
+                        <span id="cooling-btn-label">ระบบหล่อเย็น: เปิด (ตัวนำยวดยิ่ง)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถบเลือกเครื่องมือที่ต้องการจำลองการทำงาน (ครบทั้ง 6 เทคโนโลยี) -->
+            <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="selectLabTool('maglev', false)" data-tool="maglev" class="lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400 text-navy-950 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-train-subway"></i>
+                    <span>1. รถไฟ SCMaglev</span>
+                </button>
+                <button onclick="selectLabTool('mri', false)" data-tool="mri" class="lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>2. เครื่องสแกน MRI</span>
+                </button>
+                <button onclick="selectLabTool('smes', false)" data-tool="smes" class="lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>3. สายส่งไฟฟ้าทางไกล</span>
+                </button>
+                <button onclick="selectLabTool('fusion', false)" data-tool="fusion" class="lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>4. ดวงอาทิตย์เทียม (ฟิวชัน)</span>
+                </button>
+                <button onclick="selectLabTool('lhc', false)" data-tool="lhc" class="lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-atom"></i>
+                    <span>5. เครื่องเร่งอนุภาค LHC</span>
+                </button>
+                <button onclick="selectLabTool('quantum', false)" data-tool="quantum" class="lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>6. ชิปควอนตัม</span>
+                </button>
+            </div>
+
+            <!-- สไลเดอร์ปรับพารามิเตอร์ & มาตรวัดแบบเรียลไทม์ -->
+            <div class="bg-navy-950/75 rounded-2xl p-4 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex-1 space-y-1">
+                    <div class="flex justify-between text-xs sm:text-sm">
+                        <span id="slider-title" class="text-slate-300">กำลังขับเคลื่อนสนามแม่เหล็ก (Propulsion Power):</span>
+                        <span id="power-label" class="font-mono font-bold text-emerald-400">70%</span>
+                    </div>
+                    <input id="power-slider" type="range" min="0" max="100" value="70" class="w-full accent-emerald-400 cursor-pointer">
+                </div>
+                <div class="flex gap-3 sm:gap-4 text-center shrink-0">
+                    <div class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 min-w-[115px]">
+                        <span id="metric1-label" class="block text-[10px] text-slate-400">ความเร็วรถไฟ</span>
+                        <span id="metric1-value" class="font-mono font-bold text-base sm:text-lg text-emerald-400">422 km/h</span>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 min-w-[115px]">
+                        <span id="metric2-label" class="block text-[10px] text-slate-400">ระยะลอยจากราง</span>
+                        <span id="metric2-value" class="font-mono font-bold text-base sm:text-lg text-cyan-400">10.0 cm</span>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 min-w-[105px] hidden md:block">
+                        <span class="block text-[10px] text-slate-400">อุณหภูมิระบบ</span>
+                        <span id="metric3-value" class="font-mono font-bold text-base sm:text-lg text-sky-400">4.2 K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas แผนภาพเคลื่อนไหวของเครื่องมือ (ขยายความสูงเป็น h-72 เพื่อให้เห็นรายละเอียดชัดเจน) -->
+            <canvas id="appSimCanvas" class="w-full h-72 rounded-2xl bg-navy-950/90 border border-slate-800"></canvas>
+
+            <!-- คำอธิบายสถานะการทำงาน + ลิงก์อ้างอิงตรงของเครื่องมือนั้น -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <p id="lab-status-text" class="text-xs sm:text-sm text-emerald-300 font-body flex-1">
+                    <strong>สถานะตัวนำยวดยิ่งทำงาน:</strong> ขดลวดตัวนำยวดยิ่งสร้างสนามแม่เหล็กเข้มข้นยกรถไฟลอยเหนือราง 10 cm ลดแรงเสียดทานเป็นศูนย์ ทำให้วิ่งด้วยความเร็วสูงอย่างนุ่มนวล
+                </p>
+                <a id="lab-ref-link" href="https://global.jr-central.co.jp/en/company/about_us/maglev.html" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-xs font-semibold text-sky-400 border border-slate-700 inline-flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span id="lab-ref-label">อ่านข้อมูลทางเทคนิค: JR Central</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== ส่วนอ้างอิงแหล่งข้อมูลที่เชื่อถือได้ ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-cyan-400"></span>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white">แหล่งข้อมูลอ้างอิงที่เชื่อถือได้ (Trusted Scientific Sources)</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 font-body">คลิกเพื่อศึกษาข้อมูลเชิงลึกจากสถาบันวิจัยและองค์กรด้านฟิสิกส์ระดับนานาชาติ</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <a href="https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900 border border-slate-800 hover:border-cyan-400/50 transition flex items-start justify-between gap-3 group">
+                    <div>
+                        <span class="text-[11px] font-mono text-cyan-400 block mb-1">NIH • NIBIB</span>
+                        <span class="font-bold text-white group-hover:text-cyan-300 transition block">หลักการทำงานของเครื่อง MRI</span>
+                        <span class="text-xs text-slate-400 font-body">สถาบันสุขภาพแห่งชาติสหรัฐฯ</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-cyan-400 mt-1"></i>
+                </a>
+
+                <a href="https://global.jr-central.co.jp/en/company/about_us/maglev.html" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900 border border-slate-800 hover:border-emerald-400/50 transition flex items-start justify-between gap-3 group">
+                    <div>
+                        <span class="text-[11px] font-mono text-emerald-400 block mb-1">JR CENTRAL</span>
+                        <span class="font-bold text-white group-hover:text-emerald-300 transition block">เทคโนโลยีรถไฟพลังแม่เหล็ก SCMaglev</span>
+                        <span class="text-xs text-slate-400 font-body">Central Japan Railway Company</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-emerald-400 mt-1"></i>
+                </a>
+
+                <a href="https://www.energy.gov/oe/superconductivity-electric-grid" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900 border border-slate-800 hover:border-amber-400/50 transition flex items-start justify-between gap-3 group">
+                    <div>
+                        <span class="text-[11px] font-mono text-amber-400 block mb-1">U.S. DOE</span>
+                        <span class="font-bold text-white group-hover:text-amber-300 transition block">ตัวนำยวดยิ่งในโครงข่ายไฟฟ้าและ SMES</span>
+                        <span class="text-xs text-slate-400 font-body">กระทรวงพลังงานสหรัฐอเมริกา</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-amber-400 mt-1"></i>
+                </a>
+
+                <a href="https://www.iter.org/machine/magnets" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900 border border-slate-800 hover:border-orange-400/50 transition flex items-start justify-between gap-3 group">
+                    <div>
+                        <span class="text-[11px] font-mono text-orange-400 block mb-1">ITER ORGANIZATION</span>
+                        <span class="font-bold text-white group-hover:text-orange-300 transition block">ระบบแม่เหล็กดวงอาทิตย์เทียมฟิวชัน</span>
+                        <span class="text-xs text-slate-400 font-body">โครงการเตาปฏิกรณ์ฟิวชันนานาชาติ</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-orange-400 mt-1"></i>
+                </a>
+
+                <a href="https://home.cern/science/engineering/pulling-together-superconducting-electromagnets" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900 border border-slate-800 hover:border-violet-400/50 transition flex items-start justify-between gap-3 group">
+                    <div>
+                        <span class="text-[11px] font-mono text-violet-400 block mb-1">CERN</span>
+                        <span class="font-bold text-white group-hover:text-violet-300 transition block">แม่เหล็กตัวนำยวดยิ่งในเครื่องเร่งอนุภาค LHC</span>
+                        <span class="text-xs text-slate-400 font-body">องค์การวิจัยนิวเคลียร์ยุโรป</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-violet-400 mt-1"></i>
+                </a>
+
+                <a href="https://quantum.ibm.com/docs/guides/hardware-overview" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900 border border-slate-800 hover:border-sky-400/50 transition flex items-start justify-between gap-3 group">
+                    <div>
+                        <span class="text-[11px] font-mono text-sky-400 block mb-1">IBM QUANTUM</span>
+                        <span class="font-bold text-white group-hover:text-sky-300 transition block">สถาปัตยกรรมชิปควอนตัมตัวนำยวดยิ่ง</span>
+                        <span class="text-xs text-slate-400 font-body">เอกสารทางเทคนิค IBM Quantum</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-sky-400 mt-1"></i>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // 1. กรองหมวดหมู่การประยุกต์ใช้
+        function filterApps(category) {
+            document.querySelectorAll('.app-filter').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = 'app-filter px-3 py-1.5 rounded-lg bg-emerald-400 text-navy-950 font-bold transition';
+                } else {
+                    btn.className = 'app-filter px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition';
+                }
+            });
+
+            document.querySelectorAll('.app-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 2. ข้อมูลการตั้งค่าของแต่ละเครื่องมือใน Interactive Lab
+        const toolConfigs = {
+            maglev: {
+                title: 'จำลองระบบหล่อเย็นและการวิ่งของรถไฟ SCMaglev',
+                sliderTitle: 'กำลังขับเคลื่อนสนามแม่เหล็ก (Propulsion Power):',
+                metric1Label: 'ความเร็วรถไฟ',
+                metric2Label: 'ระยะลอยจากราง',
+                coldTemp: '4.2 K (He เหลว)',
+                warmTemp: '300 K (ปกติ)',
+                refUrl: 'https://global.jr-central.co.jp/en/company/about_us/maglev.html',
+                refLabel: 'อ่านข้อมูลทางเทคนิค: JR Central',
+                activeText: '<strong>สถานะตัวนำยวดยิ่งทำงาน (4.2 K):</strong> ขดลวดตัวนำยวดยิ่งบนตัวรถสร้างสนามแม่เหล็กเข้มข้นเหนี่ยวนำกับขดลวดบนราง ยกรถไฟลอยเหนือราง 10 cm ไร้แรงเสียดทาน ทำให้เร่งความเร็วได้สูงสุดถึง 603 km/h',
+                quenchText: '<strong>สูญเสียสภาพตัวนำยวดยิ่ง (Quench):</strong> เมื่อระบบหล่อเย็นหยุดทำงาน สนามแม่เหล็กอ่อนกำลังลงจนไม่สามารถพยุงรถไฟให้ลอยตัวได้ รถไฟลดระดับลงใช้ล้อยางประคองบนรางและทำความเร็วได้จำกัด'
+            },
+            mri: {
+                title: 'จำลองอุโมงค์สแกน MRI ผู้ป่วยในอุโมงค์ และการสร้างภาพสมอง',
+                sliderTitle: 'ระดับการเลื่อนเตียงผู้ป่วย & การสแกน (Scan Progress):',
+                metric1Label: 'สนามแม่เหล็กอุโมงค์',
+                metric2Label: 'ภาพสแกนสมอง',
+                coldTemp: '4.2 K (He เหลว)',
+                warmTemp: '295 K (Quench)',
+                refUrl: 'https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri',
+                refLabel: 'อ่านข้อมูลทางเทคนิค: NIH / NIBIB',
+                activeText: '<strong>สถานะตัวนำยวดยิ่งทำงาน (4.2 K):</strong> เตียงเลื่อนผู้ป่วยเข้าไปในอุโมงค์แม่เหล็กตัวนำยวดยิ่ง (NbTi 3.0 Tesla) สนามแม่เหล็กและคลื่นวิทยุสแกนบริเวณศีรษะและส่งสัญญาณสร้างภาพโครงสร้างสมองความละเอียดสูงบนจอภาพ',
+                quenchText: '<strong>สูญเสียสภาพตัวนำยวดยิ่ง (Magnet Quench):</strong> ฮีเลียมเหลวระเหยออก ความต้านทานไฟฟ้าเกิดขึ้นทันทีทำให้สนามแม่เหล็กในอุโมงค์หายไป ไม่สามารถตรวจจับสัญญาณภาพสมองของผู้ป่วยได้'
+            },
+            smes: {
+                title: 'จำลองสายส่งไฟฟ้าตัวนำยวดยิ่ง: ส่งได้ไกลขึ้น & ลดสถานีแปลงไฟ',
+                sliderTitle: 'ระยะทางส่งกำลังไฟฟ้า (Transmission Distance):',
+                metric1Label: 'ระยะส่งไฟฟ้าสูงสุด',
+                metric2Label: 'สถานีแปลงไฟที่ต้องใช้',
+                coldTemp: '77 K (N₂ เหลว)',
+                warmTemp: '300 K (สายทองแดง)',
+                refUrl: 'https://www.energy.gov/oe/superconductivity-electric-grid',
+                refLabel: 'อ่านข้อมูลทางเทคนิค: U.S. DOE',
+                activeText: '<strong>สายส่งตัวนำยวดยิ่ง (77 K):</strong> ความต้านทานเป็นศูนย์ทำให้ไม่มีแรงดันตก (Voltage Drop = 0) จึงส่งไฟฟ้ากำลังสูงได้ไกลขึ้นหลายเท่า และตัดสถานีแปลงไฟย่อย (Substations) ระหว่างทางออกเกือบทั้งหมด เหลือเพียงต้นทางและปลายทาง',
+                quenchText: '<strong>สายส่งตัวนำปกติ (ทองแดง 300 K):</strong> เกิดความต้านทานและความร้อนสูญเสีย (I²R) ตลอดเส้นทาง ทำให้แรงดันไฟฟ้าตกลงอย่างรวดเร็ว จำเป็นต้องตั้งสถานีแปลงไฟเพิ่มแรงดันหลายแห่งเป็นระยะๆ และส่งได้ระยะทางสั้นกว่า'
+            },
+            fusion: {
+                title: 'จำลองดวงอาทิตย์เทียม: เตาปฏิกรณ์ฟิวชัน (Tokamak / ITER)',
+                sliderTitle: 'กำลังสนามแม่เหล็กกักเก็บพลาสมา (Magnetic Confinement):',
+                metric1Label: 'อุณหภูมิพลาสมา',
+                metric2Label: 'สถานะการกักเก็บ',
+                coldTemp: '4.5 K (He เหลว)',
+                warmTemp: '300 K (หยุดเดินเครื่อง)',
+                refUrl: 'https://www.iter.org/machine/magnets',
+                refLabel: 'อ่านข้อมูลทางเทคนิค: ITER Organization',
+                activeText: '<strong>ดวงอาทิตย์เทียมทำงานสมบูรณ์ (4.5 K):</strong> ขดลวดแม่เหล็กตัวนำยวดยิ่งรอบห้องสุญญากาศสร้างสนามแม่เหล็กความเข้มสูง บีบอัดและลอยวงแหวนพลาสมาอุณหภูมิ 150 ล้าน °C ให้อยู่กึ่งกลางโดยไม่สัมผัสผนังเตา เกิดปฏิกิริยานิวเคลียร์ฟิวชันปลดปล่อยพลังงานมหาศาล',
+                quenchText: '<strong>สูญเสียการกักเก็บด้วยแม่เหล็ก:</strong> เมื่อระบบหล่อเย็นแม่เหล็กหยุดทำงาน สนามแม่เหล็กสลายตัว พลาสมาสูญเสียการทรงตัวและเย็นตัวลงทันทีเมื่อสัมผัสผนังเตา (ปฏิกิริยาฟิวชันดับลงอย่างปลอดภัย)'
+            },
+            lhc: {
+                title: 'จำลองเครื่องเร่งอนุภาค LHC: ใช้ตัวนำยวดยิ่งเปลี่ยนทิศทางอนุภาคความเร็วสูง',
+                sliderTitle: 'ความเข้มสนามแม่เหล็กไดโพลดัดวิถี (Dipole B-Field):',
+                metric1Label: 'แรงดัดทิศทาง (F = qvB)',
+                metric2Label: 'วิถีลำอนุภาค',
+                coldTemp: '1.9 K (Superfluid He)',
+                warmTemp: '293 K (แม่เหล็กดับ)',
+                refUrl: 'https://home.cern/science/engineering/pulling-together-superconducting-electromagnets',
+                refLabel: 'อ่านข้อมูลทางเทคนิค: CERN',
+                activeText: '<strong>แม่เหล็กไดโพลตัวนำยวดยิ่งทำงาน (1.9 K):</strong> ลำอนุภาคโปรตอนที่วิ่งมาเป็นเส้นตรงด้วยความเร็วใกล้แสงถูกสนามแม่เหล็กตัวนำยวดยิ่ง (สูงสุด 8.3 T) ออกแรงโลเรนตซ์ดัดโค้งเปลี่ยนทิศทางอย่างแม่นยำเพื่อเข้าสู่ท่อวงแหวนและสถานีตรวจวัดการชน',
+                quenchText: '<strong>ไม่มีสนามแม่เหล็กดัดวิถี (แม่เหล็กหยุดทำงาน):</strong> เมื่อขาดความเย็นตัวนำยวดยิ่ง แรงแม่เหล็กเป็นศูนย์ ลำอนุภาคความเร็วสูงไม่สามารถเลี้ยวโค้งตามท่อได้ จึงพุ่งเป็นเส้นตรงเข้าสู่บล็อกดูดซับอนุภาค (Beam Dump)'
+            },
+            quantum: {
+                title: 'จำลองตู้แช่ Dilution Refrigerator และชิปคอมพิวเตอร์ควอนตัม',
+                sliderTitle: 'อัตราการส่งพัลส์ไมโครเวฟควบคุม Qubit (Gate Operations):',
+                metric1Label: 'ความเสถียร Qubit',
+                metric2Label: 'สถานะควอนตัม',
+                coldTemp: '15 mK (0.015 K)',
+                warmTemp: '300 K (Decoherence)',
+                refUrl: 'https://quantum.ibm.com/docs/guides/hardware-overview',
+                refLabel: 'อ่านข้อมูลทางเทคนิค: IBM Quantum',
+                activeText: '<strong>สถานะตัวนำยวดยิ่งทำงาน (15 mK):</strong> ตู้แช่แบบเจือจางลดอุณหภูมิชิปจนต่ำกว่าอวกาศ รอยต่อโจเซฟสัน (Josephson Junction) รักษาสถานะซ้อนทับ (Superposition) และความพัวพันทางควอนตัมโดยปราศจากสัญญาณรบกวนความร้อน',
+                quenchText: '<strong>เกิดการสูญเสียความสอดคล้องทางควอนตัม (Decoherence):</strong> พลังงานความร้อนทำลายคู่คูเปอร์ในวงจร Qubit ทำให้ข้อมูลควอนตัมสูญสลายกลายเป็นบิตคลาสสิกธรรมดาทันที'
+            }
+        };
+
+        let activeTool = 'maglev';
+        let isSuperconducting = true;
+
+        const canvas = document.getElementById('appSimCanvas');
+        const ctx = canvas.getContext('2d');
+        const powerSlider = document.getElementById('power-slider');
+        const powerLabel = document.getElementById('power-label');
+        const metric1Label = document.getElementById('metric1-label');
+        const metric1Value = document.getElementById('metric1-value');
+        const metric2Label = document.getElementById('metric2-label');
+        const metric2Value = document.getElementById('metric2-value');
+        const metric3Value = document.getElementById('metric3-value');
+        const coolingBtn = document.getElementById('toggle-cooling-btn');
+        const coolingBtnLabel = document.getElementById('cooling-btn-label');
+        const statusText = document.getElementById('lab-status-text');
+
+        let width = 800, height = 288;
+        let trackOffset = 0;
+        let currentLift = 20;
+        let currentSpeed = 422;
+
+        function resizeCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            width = rect.width;
+            height = rect.height;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function updateLabUI() {
+            const cfg = toolConfigs[activeTool];
+            document.getElementById('lab-main-title').textContent = cfg.title;
+            document.getElementById('slider-title').textContent = cfg.sliderTitle;
+            metric1Label.textContent = cfg.metric1Label;
+            metric2Label.textContent = cfg.metric2Label;
+            document.getElementById('lab-ref-link').href = cfg.refUrl;
+            document.getElementById('lab-ref-label').textContent = cfg.refLabel;
+
+            if (isSuperconducting) {
+                coolingBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400 text-navy-950 hover:bg-emerald-300 transition flex items-center gap-2';
+                coolingBtnLabel.textContent = 'ระบบหล่อเย็น: เปิด (ตัวนำยวดยิ่ง)';
+                statusText.className = 'text-xs sm:text-sm text-emerald-300 font-body flex-1';
+                statusText.innerHTML = cfg.activeText;
+                metric3Value.textContent = cfg.coldTemp;
+                metric3Value.className = 'font-mono font-bold text-base sm:text-lg text-sky-400';
+            } else {
+                coolingBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-navy-950 hover:bg-amber-400 transition flex items-center gap-2';
+                coolingBtnLabel.textContent = 'ระบบหล่อเย็น: ปิด (ตัวนำปกติ)';
+                statusText.className = 'text-xs sm:text-sm text-amber-300 font-body flex-1';
+                statusText.innerHTML = cfg.quenchText;
+                metric3Value.textContent = cfg.warmTemp;
+                metric3Value.className = 'font-mono font-bold text-base sm:text-lg text-rose-400';
+            }
+        }
+
+        function selectLabTool(toolKey, shouldScroll) {
+            activeTool = toolKey;
+            document.querySelectorAll('.lab-tool-btn').forEach(btn => {
+                if (btn.getAttribute('data-tool') === toolKey) {
+                    btn.className = 'lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400 text-navy-950 transition flex items-center gap-1.5';
+                } else {
+                    btn.className = 'lab-tool-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5';
+                }
+            });
+            updateLabUI();
+            if (shouldScroll) {
+                const labSection = document.getElementById('interactive-lab-section');
+                if (labSection) labSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function toggleLabCooling() {
+            isSuperconducting = !isSuperconducting;
+            updateLabUI();
+        }
+
+        // 1. วาดรถไฟ SCMaglev
+        function drawMaglev(power, now) {
+            const targetLift = isSuperconducting ? (power > 5 ? 22 : 14) : 0;
+            const targetSpeed = isSuperconducting ? Math.round(power * 6.03) : Math.round(power * 1.4);
+
+            currentLift += (targetLift - currentLift) * 0.1;
+            currentSpeed += (targetSpeed - currentSpeed) * 0.08;
+
+            metric1Value.textContent = Math.round(currentSpeed) + ' km/h';
+            metric1Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-emerald-400' : 'font-mono font-bold text-base sm:text-lg text-amber-400';
+
+            const cmGap = ((currentLift / 22) * 10).toFixed(1);
+            metric2Value.textContent = cmGap + ' cm';
+            metric2Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-cyan-400' : 'font-mono font-bold text-base sm:text-lg text-rose-400';
+
+            const trackY = height - 52;
+
+            ctx.fillStyle = isSuperconducting ? '#38bdf8' : '#fb7185';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(isSuperconducting ? '❄ ถังฮีเลียมเหลว 4.2 K (ขดลวดตัวนำยวดยิ่งทำงาน)' : '⚠ อุณหภูมิสูงเกิน Tc (ล้อประคองทำงาน)', 20, 26);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, trackY, width, 16);
+
+            trackOffset = (trackOffset + currentSpeed * 0.035) % 48;
+            for (let x = -48; x < width + 48; x += 48) {
+                const coilX = x - trackOffset;
+                ctx.fillStyle = isSuperconducting ? '#38bdf8' : '#64748b';
+                ctx.fillRect(coilX, trackY + 4, 24, 8);
+            }
+
+            const trainW = Math.min(310, width * 0.52);
+            const trainH = 52;
+            const trainX = (width - trainW) / 2;
+            const hoverOsc = isSuperconducting && currentSpeed > 10 ? Math.sin(now * 0.008) * 1.5 : 0;
+            const trainY = trackY - trainH - currentLift + hoverOsc;
+
+            if (isSuperconducting && currentLift > 4) {
+                const grad = ctx.createLinearGradient(0, trainY + trainH, 0, trackY);
+                grad.addColorStop(0, 'rgba(56, 189, 248, 0.5)');
+                grad.addColorStop(1, 'rgba(52, 211, 153, 0.05)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(trainX + 18, trainY + trainH, trainW - 36, trackY - (trainY + trainH));
+            }
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(trainX, trainY + trainH);
+            ctx.lineTo(trainX, trainY + 14);
+            ctx.quadraticCurveTo(trainX, trainY, trainX + 16, trainY);
+            ctx.lineTo(trainX + trainW - 50, trainY);
+            ctx.quadraticCurveTo(trainX + trainW - 12, trainY + 5, trainX + trainW, trainY + trainH - 4);
+            ctx.quadraticCurveTo(trainX + trainW, trainY + trainH, trainX + trainW - 12, trainY + trainH);
+            ctx.closePath();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.fill();
+            ctx.strokeStyle = isSuperconducting ? '#34d399' : '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = isSuperconducting ? '#0ea5e9' : '#f59e0b';
+            ctx.fillRect(trainX + 4, trainY + 28, trainW - 20, 7);
+
+            ctx.fillStyle = '#0f172a';
+            for (let wx = trainX + 20; wx < trainX + trainW - 72; wx += 30) {
+                ctx.fillRect(wx, trainY + 10, 20, 11);
+            }
+            ctx.restore();
+
+            if (currentSpeed > 40) {
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+                ctx.lineWidth = 1.5;
+                for (let i = 0; i < 4; i++) {
+                    const ly = 48 + i * 26;
+                    const lx = width - ((now * (0.2 + currentSpeed * 0.0015) + i * 190) % (width + 120));
+                    ctx.beginPath();
+                    ctx.moveTo(lx, ly);
+                    ctx.lineTo(lx + 65, ly);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // 2. วาดเครื่องสแกน MRI: อุโมงค์ + คนนอนเลื่อนเข้าไปข้างใน + ภาพสแกนสมองออกมา
+        function drawMRI(power, now) {
+            metric1Value.textContent = isSuperconducting ? '3.00 T' : '0.00 T';
+            metric1Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-cyan-400' : 'font-mono font-bold text-base sm:text-lg text-rose-400';
+
+            const isHeadInside = power >= 45;
+            metric2Value.textContent = isSuperconducting ? (isHeadInside ? 'สแกนสมองสำเร็จ' : 'กำลังเลื่อนเตียง') : 'ไม่มีสัญญาณ';
+            metric2Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-emerald-400' : 'font-mono font-bold text-base sm:text-lg text-amber-400';
+
+            ctx.fillStyle = isSuperconducting ? '#38bdf8' : '#fb7185';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(isSuperconducting ? '❄ อุโมงค์ MRI หล่อเย็นฮีเลียมเหลว 4.2 K (ขดลวด NbTi สร้างสนามแม่เหล็ก 3.0 T)' : '⚠ Magnet Quench: สนามแม่เหล็กในอุโมงค์ดับลง ไม่สามารถสร้างภาพสมองได้', 20, 24);
+
+            const tunnelX = width * 0.34;
+            const tunnelY = height * 0.56;
+            const tunnelW = 165;
+            const tunnelH = 148;
+
+            // ตำแหน่งเตียงและผู้ป่วยเลื่อนตามค่าสไลเดอร์ (เลื่อนศีรษะเข้าไปในอุโมงค์)
+            const slideShift = (power / 100) * 115;
+            const bedY = tunnelY + 20;
+            const bedW = 215;
+            const bedX = (tunnelX - tunnelW / 2 - 115) + slideShift;
+
+            // 1) วาดผนังด้านหลังของอุโมงค์ MRI (เพื่อให้คนนอนเข้าไปอยู่ "ข้างใน" อุโมงค์ได้จริง)
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.roundRect(tunnelX - tunnelW / 2, tunnelY - tunnelH / 2, tunnelW, tunnelH, 22);
+            ctx.fill();
+
+            // ฐานเครื่อง MRI
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(tunnelX - 55, tunnelY + tunnelH / 2 - 4, 110, 26);
+
+            // 2) วาดเตียงผู้ป่วยและร่างคนนอนหงาย (ศีรษะหันเข้าอุโมงค์ทางขวา)
+            // รางเตียงด้านนอก
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(tunnelX - tunnelW / 2 - 125, bedY + 12, 130, 10);
+            ctx.fillRect(tunnelX - tunnelW / 2 - 95, bedY + 22, 14, 24);
+
+            // แผ่นเตียงเลื่อน
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath();
+            ctx.roundRect(bedX, bedY, bedW, 10, 4);
+            ctx.fill();
+
+            // ร่างผู้ป่วยนอนหงายบนเตียง
+            const headX = bedX + bedW - 26;
+            const headY = bedY - 12;
+
+            // ลำตัวและขา (ชุดผู้ป่วยสีฟ้าอ่อน)
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.roundRect(bedX + 18, bedY - 14, bedW - 58, 14, 7);
+            ctx.fill();
+
+            // ศีรษะผู้ป่วย
+            ctx.fillStyle = '#fcd34d';
+            ctx.beginPath();
+            ctx.arc(headX, headY, 11, 0, Math.PI * 2);
+            ctx.fill();
+
+            // เส้นคลื่นสนามแม่เหล็กและคลื่นวิทยุสแกนรอบศีรษะเมื่ออยู่ในอุโมงค์
+            if (isSuperconducting && isHeadInside) {
+                const scanGlow = 0.5 + 0.4 * Math.sin(now * 0.01);
+                ctx.strokeStyle = `rgba(52, 211, 153, ${scanGlow})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(headX, headY, 18 + Math.sin(now * 0.012) * 3, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // 3) วาดโครงสร้างด้านหน้าของอุโมงค์ MRI ครอบทับให้เห็นเป็นโพรงอุโมงค์ชัดเจน
+            // กรอบนอกอุโมงค์
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(tunnelX - tunnelW / 2, tunnelY - tunnelH / 2, tunnelW, tunnelH, 24);
+            ctx.stroke();
+
+            // ผนังหนาด้านบนและด้านล่างของอุโมงค์ + ขดลวดตัวนำยวดยิ่งภายใน
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(tunnelX - tunnelW / 2 + 4, tunnelY - tunnelH / 2 + 4, tunnelW - 8, 34);
+            ctx.fillRect(tunnelX - tunnelW / 2 + 4, tunnelY + tunnelH / 2 - 26, tunnelW - 8, 22);
+
+            // ขดลวดตัวนำยวดยิ่ง (Superconducting Coils) ในผนังอุโมงค์ด้านบน
+            for (let i = 0; i < 4; i++) {
+                const cxCoil = tunnelX - 52 + i * 35;
+                ctx.fillStyle = isSuperconducting ? '#38bdf8' : '#64748b';
+                ctx.beginPath();
+                ctx.arc(cxCoil, tunnelY - tunnelH / 2 + 21, 6.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // ป้ายชื่ออุโมงค์ MRI
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('อุโมงค์แม่เหล็ก MRI (3.0 T)', tunnelX, tunnelY - tunnelH / 2 - 8);
+
+            // 4) ลูกศรส่งสัญญาณไปยังจอแสดงภาพสแกนสมองด้านขวา
+            const monitorX = Math.min(width - 175, tunnelX + tunnelW / 2 + 52);
+            const monitorY = tunnelY - 72;
+
+            ctx.strokeStyle = isSuperconducting && isHeadInside ? '#34d399' : '#475569';
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(tunnelX + tunnelW / 2 + 6, tunnelY - 10);
+            ctx.lineTo(monitorX - 8, tunnelY - 10);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // จอแสดงผลภาพสมอง (Brain MRI Display)
+            ctx.fillStyle = '#090d16';
+            ctx.strokeStyle = isSuperconducting && isHeadInside ? '#38bdf8' : '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(monitorX, monitorY, 150, 144, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ภาพสแกนสมอง (Brain MRI)', monitorX + 75, monitorY + 18);
+
+            const brainCx = monitorX + 75;
+            const brainCy = monitorY + 80;
+
+            if (isSuperconducting && isHeadInside) {
+                // กะโหลกศีรษะด้านนอก
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(brainCx, brainCy, 36, 44, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // ซีกสมองซ้ายและขวา (Cerebral Hemispheres)
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(brainCx - 13, brainCy, 14, 32, -0.08, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.ellipse(brainCx + 13, brainCy, 14, 32, 0.08, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // รอยหยักสมองและโพรงสมองตรงกลาง (Ventricles)
+                ctx.strokeStyle = '#34d399';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(brainCx - 18, brainCy - 12);
+                ctx.quadraticCurveTo(brainCx - 10, brainCy - 6, brainCx - 19, brainCy);
+                ctx.moveTo(brainCx + 18, brainCy - 12);
+                ctx.quadraticCurveTo(brainCx + 10, brainCy - 6, brainCx + 19, brainCy);
+                ctx.moveTo(brainCx - 4, brainCy - 10);
+                ctx.lineTo(brainCx - 4, brainCy + 10);
+                ctx.moveTo(brainCx + 4, brainCy - 10);
+                ctx.lineTo(brainCx + 4, brainCy + 10);
+                ctx.stroke();
+            } else if (isSuperconducting) {
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = '10px Prompt, sans-serif';
+                ctx.fillText('เลื่อนสไลเดอร์ > 45%', brainCx, brainCy - 4);
+                ctx.fillText('เพื่อนำศีรษะเข้าอุโมงค์', brainCx, brainCy + 12);
+            } else {
+                ctx.fillStyle = '#fb7185';
+                ctx.font = 'bold 11px Prompt, sans-serif';
+                ctx.fillText('NO SIGNAL', brainCx, brainCy + 4);
+            }
+        }
+
+        // 3. วาดสายส่งไฟฟ้าตัวนำยวดยิ่ง: ส่งไฟฟ้าได้ไกลขึ้น + ลดสถานีแปลงไฟระหว่างทาง
+        function drawSMES(power, now) {
+            const distKm = isSuperconducting ? Math.round(200 + power * 8) : Math.round(50 + power * 1.5);
+            const substations = isSuperconducting ? '2 แห่ง (ต้น-ปลายทาง)' : '6 แห่ง (ต้องทวนแรงดันทุกช่วง)';
+
+            metric1Value.textContent = distKm + ' km';
+            metric1Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-emerald-400' : 'font-mono font-bold text-base sm:text-lg text-amber-400';
+
+            metric2Value.textContent = isSuperconducting ? '2 แห่ง (ลดลง 67%)' : '6 แห่ง (สูญเสียสูง)';
+            metric2Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-cyan-400' : 'font-mono font-bold text-base sm:text-lg text-rose-400';
+
+            ctx.fillStyle = isSuperconducting ? '#34d399' : '#fb7185';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(
+                isSuperconducting
+                    ? '❄ สายส่งตัวนำยวดยิ่ง (77 K): แรงดันไม่ตก ส่งไฟฟ้าได้ไกลขึ้นมาก และลดสถานีแปลงไฟระหว่างทาง'
+                    : '⚠ สายส่งทองแดงปกติ (300 K): เกิดความต้านทาน I²R ต้องตั้งสถานีแปลงไฟย่อยเพิ่มแรงดันตลอดทาง',
+                20, 24
+            );
+
+            const startX = 56;
+            const endX = width - 56;
+            const lineY = height * 0.44;
+            const spanW = endX - startX;
+
+            // วาดเส้นสายส่งไฟฟ้า
+            ctx.fillStyle = isSuperconducting ? 'rgba(52, 211, 153, 0.16)' : 'rgba(244, 63, 94, 0.16)';
+            ctx.strokeStyle = isSuperconducting ? '#34d399' : '#fb7185';
+            ctx.lineWidth = 2.5;
+            ctx.fillRect(startX, lineY - 12, spanW, 24);
+            ctx.strokeRect(startX, lineY - 12, spanW, 24);
+
+            // วาดการไหลของพลังงานไฟฟ้าตามสายส่ง
+            const speed = 0.08 + (power / 100) * 0.15;
+            const step = 38;
+            const offset = (now * speed) % step;
+            for (let x = startX + 10 + offset; x < endX - 8; x += step) {
+                const progress = (x - startX) / spanW;
+                // ในสายปกติ ขนาดพลังงาน/แรงดันจะค่อยๆ ตกลงก่อนถึงสถานีแปลงไฟถัดไป
+                const r = isSuperconducting ? 5.5 : Math.max(2.5, 5.5 - ((progress * 4) % 1) * 3);
+                ctx.fillStyle = isSuperconducting ? '#34d399' : '#f59e0b';
+                ctx.beginPath();
+                ctx.arc(x, lineY, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // สถานีต้นทาง (โรงไฟฟ้า)
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(startX - 34, lineY - 30, 68, 60, 12);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('โรงไฟฟ้า', startX, lineY - 4);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('สถานีหลัก 1', startX, lineY + 12);
+
+            // สถานีแปลงไฟระหว่างทาง (4 แห่ง)
+            for (let i = 1; i <= 4; i++) {
+                const sx = startX + (spanW / 5) * i;
+                if (isSuperconducting) {
+                    // แสดงสถานะยกเลิก/ไม่ต้องสร้างสถานีแปลงไฟย่อย
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+                    ctx.setLineDash([4, 4]);
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.roundRect(sx - 26, lineY - 24, 52, 48, 10);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '9px Prompt, sans-serif';
+                    ctx.fillText('ไม่ต้องตั้ง', sx, lineY + 38);
+                    ctx.fillText('สถานีแปลงไฟ', sx, lineY + 50);
+                } else {
+                    // แสดงสถานีแปลงไฟเพิ่มแรงดันที่จำเป็นต้องมีหลายแห่ง
+                    ctx.fillStyle = '#1e293b';
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(sx - 28, lineY - 26, 56, 52, 10);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.font = 'bold 9px Prompt, sans-serif';
+                    ctx.fillText('สถานีแปลงไฟ', sx, lineY - 3);
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.fillText('ทวนแรงดัน #' + i, sx, lineY + 11);
+                }
+            }
+
+            // สถานีปลายทาง (เมือง / นิคมอุตสาหกรรมที่อยู่ไกลออกไป)
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(endX - 34, lineY - 30, 68, 60, 12);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.fillText('เมืองปลายทาง', endX, lineY - 4);
+            ctx.fillStyle = '#34d399';
+            ctx.fillText(distKm + ' km', endX, lineY + 12);
+
+            // แถบเปรียบเทียบด้านล่าง
+            const barY = height - 42;
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.roundRect(startX - 34, barY - 14, spanW + 68, 32, 10);
+            ctx.fill();
+            ctx.fillStyle = isSuperconducting ? '#34d399' : '#fbbf24';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.fillText(
+                isSuperconducting
+                    ? '✓ ข้อดีสายส่งตัวนำยวดยิ่ง: สูญเสียพลังงาน 0% • ลดจำนวนสถานีแปลงไฟและหม้อแปลง • ส่งไฟฟ้าข้ามภูมิภาคได้ไกลขึ้น'
+                    : '✕ ข้อจำกัดสายทองแดง: สูญเสียความร้อนสะสม • ต้องสร้างสถานีแปลงไฟย่อยจำนวนมาก • ต้นทุนโครงสร้างพื้นฐานสูง',
+                width * 0.5,
+                barY + 6
+            );
+        }
+
+        // 4. วาดดวงอาทิตย์เทียม: เตาปฏิกรณ์ฟิวชัน (Tokamak / ITER)
+        function drawFusion(power, now) {
+            const tempMillionC = isSuperconducting ? Math.round(50 + power * 1.0) : 0;
+            metric1Value.textContent = isSuperconducting ? tempMillionC + ' ล้าน °C' : '0 °C';
+            metric1Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-orange-400' : 'font-mono font-bold text-base sm:text-lg text-rose-400';
+
+            metric2Value.textContent = isSuperconducting ? (power > 15 ? 'ลอยตัวเสถียร' : 'เริ่มจุดพลาสมา') : 'พลาสมาดับ';
+            metric2Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-emerald-400' : 'font-mono font-bold text-base sm:text-lg text-amber-400';
+
+            ctx.fillStyle = isSuperconducting ? '#fb923c' : '#fb7185';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(
+                isSuperconducting
+                    ? '❄ แม่เหล็กตัวนำยวดยิ่ง (4.5 K) สร้างกรงสนามแม่เหล็กกักเก็บพลาสมา 150 ล้าน °C ไม่ให้สัมผัสผนัง'
+                    : '⚠ ระบบหล่อเย็นแม่เหล็กหยุดทำงาน: สนามแม่เหล็กสลายตัว พลาสมาเย็นตัวและดับลง',
+                20, 24
+            );
+
+            const cx = width * 0.38;
+            const cy = height * 0.56;
+            const outerR = 88;
+            const innerR = 30;
+
+            // โครงสร้างเตาปฏิกรณ์ Tokamak ทรงโดนัท (มองจากมุมบน)
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // ห้องสุญญากาศด้านใน
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR - 14, 0, Math.PI * 2);
+            ctx.fill();
+
+            // วงแหวนพลาสมา "ดวงอาทิตย์เทียม" ร้อนแรงตรงกลาง
+            if (isSuperconducting && power > 5) {
+                const intensity = 0.35 + (power / 100) * 0.65;
+                const pulseR = 52 + Math.sin(now * 0.015) * 2.5;
+
+                // แสงฟุ้งความร้อนพลาสมา
+                const grad = ctx.createRadialGradient(cx, cy, innerR + 4, cx, cy, outerR - 14);
+                grad.addColorStop(0, `rgba(254, 240, 138, ${intensity})`);
+                grad.addColorStop(0.45, `rgba(249, 115, 22, ${intensity})`);
+                grad.addColorStop(0.85, `rgba(236, 72, 153, ${intensity * 0.6})`);
+                grad.addColorStop(1, 'rgba(236, 72, 153, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, outerR - 14, 0, Math.PI * 2);
+                ctx.fill();
+
+                // อนุภาคฟิวชัน (Deuterium + Tritium) วิ่งวนในกรงแม่เหล็ก
+                for (let i = 0; i < 14; i++) {
+                    const ang = now * (0.002 + power * 0.00004) + (i / 14) * Math.PI * 2;
+                    const px = cx + Math.cos(ang) * pulseR;
+                    const py = cy + Math.sin(ang) * pulseR;
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // ขดลวดแม่เหล็กตัวนำยวดยิ่งรูปตัว D (Toroidal Field Coils) ล้อมรอบเตา
+            const numCoils = 12;
+            for (let i = 0; i < numCoils; i++) {
+                const ang = (i / numCoils) * Math.PI * 2;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(ang);
+                ctx.strokeStyle = isSuperconducting ? '#38bdf8' : '#64748b';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(innerR - 2, -6, outerR - innerR + 8, 12);
+                ctx.restore();
+            }
+
+            // แกนกลาง Solenoid
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = isSuperconducting ? '#38bdf8' : '#64748b';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // คำอธิบายองค์ประกอบด้านขวา
+            const infoX = Math.min(width - 235, cx + outerR + 35);
+            const infoY = cy - 68;
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = isSuperconducting ? '#fb923c' : '#475569';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.roundRect(infoX, infoY, 215, 136, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.fillText('หลักการดวงอาทิตย์เทียม (Tokamak)', infoX + 14, infoY + 24);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = '10px Prompt, sans-serif';
+            ctx.fillText('• ขดลวดแม่เหล็ก Nb₃Sn (4.5 K)', infoX + 14, infoY + 48);
+
+            ctx.fillStyle = '#fb923c';
+            ctx.fillText('• กักเก็บพลาสมา 150 ล้าน °C', infoX + 14, infoY + 68);
+
+            ctx.fillStyle = '#34d399';
+            ctx.fillText('• ป้องกันผนังเตาหลอมละลาย', infoX + 14, infoY + 88);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('• ปฏิกิริยาฟิวชัน D + T → He + พลังงาน', infoX + 14, infoY + 110);
+        }
+
+        // 5. วาดเครื่องเร่งอนุภาค LHC: ใช้ตัวนำยวดยิ่งเปลี่ยนทิศทางอนุภาคความเร็วสูง
+        function drawLHC(power, now) {
+            const tesla = isSuperconducting ? (2.0 + (power / 100) * 6.3).toFixed(2) : '0.00';
+            metric1Value.textContent = tesla + ' T';
+            metric1Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-violet-400' : 'font-mono font-bold text-base sm:text-lg text-rose-400';
+
+            metric2Value.textContent = isSuperconducting ? 'ดัดทิศทางโค้งแม่นยำ' : 'พุ่งตรงออกนอกแนว';
+            metric2Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-emerald-400' : 'font-mono font-bold text-base sm:text-lg text-amber-400';
+
+            ctx.fillStyle = isSuperconducting ? '#a78bfa' : '#fb7185';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(
+                isSuperconducting
+                    ? '❄ แม่เหล็กไดโพลตัวนำยวดยิ่ง (1.9 K) สร้างแรงแม่เหล็ก F = qvB เปลี่ยนทิศทางโปรตอนความเร็วแสง'
+                    : '⚠ แม่เหล็กหยุดทำงาน (B = 0): อนุภาคความเร็วสูงไม่เลี้ยวโค้ง พุ่งตรงเข้าสู่บล็อกดูดซับ (Beam Dump)',
+                20, 24
+            );
+
+            // แสดงภาพการทำงานของแม่เหล็กตัวนำยวดยิ่งในการดัดทิศทางลำอนุภาคความเร็วสูง
+            const startX = 45;
+            const beamY = height * 0.44;
+            const bendStartX = width * 0.38;
+            const bendEndX = width * 0.64;
+            const targetY = height * 0.76;
+
+            // 1) ท่อลำอนุภาคขาเข้า (เส้นตรงความเร็วใกล้แสง)
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 18;
+            ctx.beginPath();
+            ctx.moveTo(startX, beamY);
+            ctx.lineTo(bendStartX, beamY);
+            ctx.stroke();
+
+            // 2) ท่อโค้งเปลี่ยนทิศทางไปยังสถานีตรวจวัดการชน (Detector)
+            ctx.beginPath();
+            ctx.moveTo(bendStartX, beamY);
+            ctx.quadraticCurveTo(bendEndX, beamY, bendEndX + 75, targetY);
+            ctx.stroke();
+
+            // ท่อเส้นตรงฉุกเฉิน (Beam Dump) กรณีไม่เปิดสนามแม่เหล็ก
+            ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+            ctx.setLineDash([5, 5]);
+            ctx.lineWidth = 12;
+            ctx.beginPath();
+            ctx.moveTo(bendStartX, beamY);
+            ctx.lineTo(width - 70, beamY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 3) ชุดแม่เหล็กไดโพลตัวนำยวดยิ่ง (Superconducting Dipole Magnets) บริเวณจุดเลี้ยวโค้ง
+            const magX = bendStartX + 18;
+            const magY = beamY - 46;
+            ctx.fillStyle = isSuperconducting ? 'rgba(129, 140, 248, 0.22)' : 'rgba(100, 116, 139, 0.2)';
+            ctx.strokeStyle = isSuperconducting ? '#818cf8' : '#64748b';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(magX, magY, 120, 92, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            // ขั้วแม่เหล็ก N / S
+            ctx.fillStyle = isSuperconducting ? '#818cf8' : '#64748b';
+            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ขดลวดตัวนำยวดยิ่ง (1.9 K)', magX + 60, magY - 8);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('สนามแม่เหล็ก B (' + tesla + ' T)', magX + 60, magY + 18);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillText('แรงดัดวิถี F = qv×B', magX + 60, magY + 82);
+
+            // สถานีปลายทาง 1: จุดตรวจวัดการชน (Collision Detector)
+            const detX = bendEndX + 85;
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(detX - 10, targetY - 22, 105, 44, 10);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#34d399';
+            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.fillText('สถานีตรวจวัด', detX + 42, targetY - 3);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillText('ATLAS / CMS', detX + 42, targetY + 11);
+
+            // สถานีปลายทาง 2: บล็อกดูดซับอนุภาค (Beam Dump)
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#64748b';
+            ctx.beginPath();
+            ctx.roundRect(width - 95, beamY - 18, 75, 36, 8);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '9px Prompt, sans-serif';
+            ctx.fillText('Beam Dump', width - 57, beamY + 3);
+
+            // 4) แอนิเมชันอนุภาคโปรตอนความเร็วสูงวิ่งและถูกเปลี่ยนทิศทาง
+            const speed = 0.0005 + (power / 100) * 0.0012;
+            for (let i = 0; i < 4; i++) {
+                const t = ((now * speed) + i * 0.25) % 1;
+                let px, py;
+
+                if (t < 0.42) {
+                    // ช่วงที่ 1: วิ่งมาเป็นเส้นตรงความเร็วสูง
+                    const localT = t / 0.42;
+                    px = startX + localT * (bendStartX - startX);
+                    py = beamY;
+                } else {
+                    const localT = (t - 0.42) / 0.58;
+                    if (isSuperconducting) {
+                        // ช่วงที่ 2 (เปิดตัวนำยวดยิ่ง): ถูกสนามแม่เหล็กดัดโค้งเปลี่ยนทิศทางเข้าสู่สถานีตรวจวัด
+                        const p0x = bendStartX, p0y = beamY;
+                        const p1x = bendEndX, p1y = beamY;
+                        const p2x = bendEndX + 75, p2y = targetY;
+                        px = (1 - localT) * (1 - localT) * p0x + 2 * (1 - localT) * localT * p1x + localT * localT * p2x;
+                        py = (1 - localT) * (1 - localT) * p0y + 2 * (1 - localT) * localT * p1y + localT * localT * p2y;
+                    } else {
+                        // ช่วงที่ 2 (ปิดตัวนำยวดยิ่ง): ไม่มีการเปลี่ยนทิศทาง พุ่งตรงเข้า Beam Dump
+                        px = bendStartX + localT * (width - 95 - bendStartX);
+                        py = beamY;
+                    }
+                }
+
+                // หางแสงแสดงความเร็วสูง
+                ctx.fillStyle = isSuperconducting ? '#38bdf8' : '#fb7185';
+                ctx.beginPath();
+                ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px Prompt, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('โปรตอน v ≈ 0.999999991 c', startX, beamY - 18);
+        }
+
+        // 6. วาดคอมพิวเตอร์ควอนตัม (Dilution Refrigerator & Josephson Junction)
+        function drawQuantum(power, now) {
+            const fidelity = isSuperconducting ? (99.9 - (power / 100) * 0.4).toFixed(2) + '%' : '0.00%';
+            metric1Value.textContent = fidelity;
+            metric1Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-sky-400' : 'font-mono font-bold text-base sm:text-lg text-rose-400';
+
+            metric2Value.textContent = isSuperconducting ? 'Superposition' : 'Decoherence';
+            metric2Value.className = isSuperconducting ? 'font-mono font-bold text-base sm:text-lg text-emerald-400' : 'font-mono font-bold text-base sm:text-lg text-amber-400';
+
+            const fridgeX = width * 0.30;
+            const chipX = width * 0.68;
+            const cy = height * 0.54;
+
+            ctx.fillStyle = isSuperconducting ? '#38bdf8' : '#fb7185';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(isSuperconducting ? '❄ Dilution Refrigerator: 15 mK (0.015 K) รักษาสถานะควอนตัม' : '⚠ Thermal Noise: คู่คูเปอร์แตกตัว เกิด Decoherence', 20, 24);
+
+            const stages = [
+                { y: cy - 72, w: 146, label: '50 K' },
+                { y: cy - 32, w: 122, label: '4 K' },
+                { y: cy + 8, w: 98, label: '100 mK' },
+                { y: cy + 48, w: 76, label: '15 mK (QPU)' }
+            ];
+
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(fridgeX - 24, stages[0].y);
+            ctx.lineTo(fridgeX - 24, stages[3].y);
+            ctx.moveTo(fridgeX + 24, stages[0].y);
+            ctx.lineTo(fridgeX + 24, stages[3].y);
+            ctx.stroke();
+
+            stages.forEach((st, idx) => {
+                ctx.fillStyle = idx === 3 && isSuperconducting ? '#38bdf8' : '#334155';
+                ctx.fillRect(fridgeX - st.w / 2, st.y, st.w, 8);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px Prompt, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(st.label, fridgeX + st.w / 2 + 8, st.y + 7);
+            });
+
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = isSuperconducting ? '#38bdf8' : '#475569';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.roundRect(chipX - 110, cy - 74, 220, 148, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Josephson Junction (Al / AlOx / Al)', chipX, cy - 50);
+
+            ctx.fillStyle = isSuperconducting ? '#0284c7' : '#475569';
+            ctx.fillRect(chipX - 82, cy - 18, 74, 34);
+            ctx.fillRect(chipX + 8, cy - 18, 74, 34);
+
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(chipX - 8, cy - 18, 16, 34);
+
+            if (isSuperconducting) {
+                const tunnelX = chipX - 55 + ((now * (0.05 + power * 0.001)) % 110);
+                ctx.fillStyle = '#34d399';
+                ctx.beginPath();
+                ctx.arc(tunnelX - 5, cy - 1, 4.5, 0, Math.PI * 2);
+                ctx.arc(tunnelX + 5, cy - 1, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#34d399';
+                ctx.font = '10px Prompt, sans-serif';
+                ctx.fillText('Cooper Pair Tunneling (|0⟩ + |1⟩)', chipX, cy + 42);
+            } else {
+                ctx.fillStyle = '#fb7185';
+                ctx.font = '10px Prompt, sans-serif';
+                ctx.fillText('สูญเสียสถานะควอนตัม (State Lost)', chipX, cy + 42);
+            }
+        }
+
+        function animateLab(now) {
+            const power = parseInt(powerSlider.value, 10);
+            powerLabel.textContent = power + '%';
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (activeTool === 'maglev') drawMaglev(power, now);
+            else if (activeTool === 'mri') drawMRI(power, now);
+            else if (activeTool === 'smes') drawSMES(power, now);
+            else if (activeTool === 'fusion') drawFusion(power, now);
+            else if (activeTool === 'lhc') drawLHC(power, now);
+            else if (activeTool === 'quantum') drawQuantum(power, now);
+
+            requestAnimationFrame(animateLab);
+        }
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            updateLabUI();
+            requestAnimationFrame(animateLab);
+        });
+        window.addEventListener('resize', resizeCanvas);
+    </script>
+</body>
+</html>

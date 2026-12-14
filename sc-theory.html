@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทฤษฎีและการทำงาน (How It Works) - ตัวนำยวดยิ่ง (Superconductor)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- MathJax for equations -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060a14',
+                            900: '#0b1120',
+                            800: '#131c31',
+                            700: '#1e293b',
+                        },
+                        cyan: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        sky: {
+                            400: '#38bdf8',
+                            500: '#0284c7',
+                        },
+                        violet: {
+                            400: '#818cf8',
+                            500: '#6366f1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .bg-science-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(19, 28, 49, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        input[type="range"] {
+            accent-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="bg-science-grid min-h-screen antialiased selection:bg-sky-400 selection:text-navy-950">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 fade-in">
+
+        <!-- ==================== ส่วนหัวเรื่อง (HERO SECTION) ==================== -->
+        <header class="glass-card rounded-3xl p-7 sm:p-10 border-l-4 border-l-sky-400 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-sky-400/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-400 text-xs font-semibold mb-4">
+                <i class="fa-solid fa-atom"></i>
+                <span>หัวข้อที่ 03 • ทฤษฎีและการทำงานเบื้องต้น</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug mb-3">
+                ทฤษฎีและการทำงานของตัวนำยวดยิ่ง <span class="text-sky-400">(How It Works)</span>
+            </h1>
+            <p class="text-slate-300 font-body text-base sm:text-lg leading-relaxed">
+                ทำไมอิเล็กตรอนซึ่งปกติมีประจุลบเหมือนกันและควรจะผลักกัน ถึงสามารถเคลื่อนที่ผ่านโครงสร้างอะตอมได้อย่างราบรื่นโดยไม่เกิดความต้านทานไฟฟ้าเลย? คำตอบซ่อนอยู่ในกลศาสตร์ควอนตัมระดับจุลภาคผ่าน <strong>ทฤษฎี BCS (BCS Theory)</strong> และทฤษฎีระดับมหภาคผ่าน <strong>ทฤษฎี Ginzburg-Landau</strong> รวมถึงขอบเขตวิกฤตทั้ง 3 ประการที่ควบคุมสถานะของตัวนำยวดยิ่ง
+            </p>
+        </header>
+
+        <!-- ==================== 1. ทฤษฎี BCS และคู่คูเปอร์ ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-sky-400"></span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">1. ทฤษฎี BCS และคู่คูเปอร์ (Microscopic Theory)</h2>
+            </div>
+
+            <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                ตามปกติในโลหะตัวนำทั่วไป อิเล็กตรอนอิสระจะเคลื่อนที่ไปชนกับไอออนบวกของโครงผลึกอะตอมที่กำลังสั่นอยู่ตลอดเวลา การชนกันนี้เองที่ทำให้เกิด <strong>ความต้านทานไฟฟ้า</strong> และพลังงานความร้อน แต่เมื่ออุณหภูมิลดต่ำลงจนการสั่นของอะตอมลดน้อยลง จะเกิดกลไกทางควอนตัมขึ้น 3 ขั้นตอน (เสนอโดย Bardeen, Cooper และ Schrieffer ในปี ค.ศ. 1957):
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-slate-800">
+                    <div class="w-9 h-9 rounded-lg bg-sky-400/15 text-sky-400 font-bold flex items-center justify-center mb-3">1</div>
+                    <h3 class="font-bold text-white mb-1.5">ดึงดูดไอออนบวก</h3>
+                    <p class="text-slate-400 font-body text-sm leading-relaxed">
+                        เมื่อ <strong>อิเล็กตรอนตัวที่ 1</strong> เคลื่อนที่ผ่านโครงผลึก (Lattice) ประจุลบของมันจะดึงดูดไอออนบวกของอะตอมรอบข้างให้เบนขยับเข้าหากัน เกิดเป็นบริเวณที่มีประจุบวกหนาแน่นชั่วขณะ
+                    </p>
+                </div>
+
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-slate-800">
+                    <div class="w-9 h-9 rounded-lg bg-violet-400/15 text-violet-400 font-bold flex items-center justify-center mb-3">2</div>
+                    <h3 class="font-bold text-white mb-1.5">จับคู่ผ่านโฟนอน (Phonon)</h3>
+                    <p class="text-slate-400 font-body text-sm leading-relaxed">
+                        คลื่นการสั่นของแลตทิซ (เรียกว่า <strong>Phonon</strong>) จะดึงดูด <strong>อิเล็กตรอนตัวที่ 2</strong> ซึ่งเคลื่อนที่สวนทิศทางกัน (มีโมเมนตัมตรงข้าม $\mathbf{k}, -\mathbf{k}$ และสปินตรงข้าม $\uparrow, \downarrow$) ให้จับคู่กันเป็น <strong>คู่คูเปอร์ (Cooper Pair)</strong>
+                    </p>
+                </div>
+
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-slate-800">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-400/15 text-emerald-400 font-bold flex items-center justify-center mb-3">3</div>
+                    <h3 class="font-bold text-white mb-1.5">เคลื่อนที่ไร้แรงต้าน</h3>
+                    <p class="text-slate-400 font-body text-sm leading-relaxed">
+                        คู่คูเปอร์ทั้งหมดจะรวมตัวกันเป็นสถานะควอนตัมเดียวที่สอดประสานกัน (Macroscopic Quantum State) ทำให้เคลื่อนที่ผ่านโครงผลึกได้โดยไม่สูญเสียพลังงานจากการชน
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Canvas จำลองการเคลื่อนที่ของอิเล็กตรอน vs คู่คูเปอร์ -->
+            <div class="bg-navy-950/85 rounded-2xl p-5 border border-sky-400/25 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Interactive Simulation 1 • Atomic Level</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white">จำลองการเคลื่อนที่ของอิเล็กตรอนในโครงผลึกอะตอม (Lattice)</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-normal-mode" onclick="setLatticeMode('normal')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-navy-950 transition">
+                            สถานะปกติ ($T > T_c$)
+                        </button>
+                        <button id="btn-sc-mode" onclick="setLatticeMode('super')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition">
+                            สถานะตัวนำยวดยิ่ง ($T < T_c$)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- แถบสถานะขั้นตอน (แสดงเฉพาะในโหมดตัวนำยวดยิ่ง) -->
+                <div id="sc-status-bar" class="hidden flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-sky-500/10 border border-sky-400/25">
+                    <span id="cooper-phase-badge" class="text-xs font-mono text-sky-300 font-semibold">
+                        1. อิเล็กตรอนตัวที่ 1 เหนี่ยวนำไอออนบวกเกิดคลื่นโฟนอน (Phonon)
+                    </span>
+                    <button id="togglePauseBtn" onclick="togglePauseAnim()" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-sky-300 border border-sky-400/30 text-[11px] font-sans transition">
+                        <i class="fa-solid fa-pause mr-1"></i> หยุดชั่วคราว
+                    </button>
+                </div>
+
+                <canvas id="latticeCanvas" class="w-full h-60 rounded-xl bg-navy-900/90 border border-slate-800"></canvas>
+
+                <!-- คำอธิบายสัญลักษณ์ในภาพเคลื่อนไหว -->
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-slate-400 font-body pt-0.5">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                        ไอออนบวกของแลตทิซ ($+$)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 inline-block"></span>
+                        อิเล็กตรอน ($e^-$)
+                    </span>
+                    <span id="legend-phonon" class="hidden inline-flex items-center gap-1.5">
+                        <span class="w-3 h-2.5 rounded-full bg-sky-400/40 border border-sky-400 inline-block"></span>
+                        คลื่นโฟนอน (บริเวณประจุบวกหนาแน่น) &amp; โมเมนตัมสวนทิศ ($\mathbf{p}_1 = -\mathbf{p}_2$)
+                    </span>
+                </div>
+
+                <p id="lattice-desc" class="text-xs sm:text-sm text-amber-300 font-body">
+                    <strong>สถานะปกติ:</strong> อะตอมสั่นอย่างรุนแรง อิเล็กตรอนเดี่ยว (สีเหลือง) เคลื่อนที่สะเปะสะปะและชนกับอะตอม ทำให้เกิดความร้อนและความต้านทานไฟฟ้า
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ทฤษฎี GINZBURG-LANDAU ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-emerald-400"></span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">2. ทฤษฎี Ginzburg-Landau (Macroscopic Theory)</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                    ค.ศ. 1950 • รางวัลโนเบลปี 2003
+                </span>
+            </div>
+
+            <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                ในขณะที่ทฤษฎี BCS อธิบายกลไกการจับคู่ของอิเล็กตรอนในระดับอะตอม <strong>ทฤษฎี Ginzburg-Landau (GL Theory)</strong> ซึ่งเสนอโดย Vitaly Ginzburg และ Lev Landau ในปี ค.ศ. 1950 ได้อธิบายพฤติกรรมของตัวนำยวดยิ่งใน <strong>ระดับมหภาค (Macroscopic Scale)</strong> โดยมองว่าคู่คูเปอร์จำนวนมหาศาลรวมตัวกันเป็นฟังก์ชันคลื่นควอนตัมขนาดใหญ่เพียงหนึ่งเดียว เรียกว่า <strong>พารามิเตอร์ความเป็นระเบียบ (Order Parameter, $\psi$)</strong>
+            </p>
+
+            <!-- สมการพลังงานอิสระของ Ginzburg-Landau -->
+            <div class="bg-navy-950/80 rounded-2xl p-5 border border-emerald-400/25 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Ginzburg-Landau Free Energy Density</span>
+                    <span class="text-xs text-slate-400">สมการพลังงานอิสระใกล้จุดเปลี่ยนเฟส $T \approx T_c$</span>
+                </div>
+                <div class="overflow-x-auto py-2 text-center text-white text-sm sm:text-base">
+                    $$f_s = f_n + \alpha(T)|\psi|^2 + \frac{\beta}{2}|\psi|^4 + \frac{1}{2m^*}\left|\left(-i\hbar\nabla - \frac{e^*}{c}\mathbf{A}\right)\psi\right|^2 + \frac{|\mathbf{B}|^2}{8\pi}$$
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-300 font-body border-t border-slate-800/80">
+                    <div>
+                        <strong class="text-sky-400">$\psi(\mathbf{r})$ (Order Parameter):</strong> ฟังก์ชันคลื่นมหภาค โดย $|\psi|^2 = n_s$ คือความหนาแน่นของคู่คูเปอร์
+                    </div>
+                    <div>
+                        <strong class="text-amber-400">$\alpha(T) \propto (T - T_c)$:</strong> ค่าคงที่ที่เปลี่ยนเครื่องหมายเมื่ออุณหภูมิลดต่ำกว่า $T_c$ ทำให้เกิดสถานะเสถียรใหม่
+                    </div>
+                    <div>
+                        <strong class="text-violet-400">$e^* = 2e, \; m^* = 2m_e$:</strong> ประจุและมวลยังผลของคู่คูเปอร์ 1 คู่ที่เคลื่อนที่ร่วมกัน
+                    </div>
+                </div>
+            </div>
+
+            <!-- ความยาวเฉพาะ 2 ค่า และพารามิเตอร์ Ginzburg-Landau (kappa) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sky-400 font-bold text-base">ความยาวอาพันธ์</span>
+                        <span class="px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 font-mono text-xs font-bold">$\xi(T)$</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Coherence Length</p>
+                    <p class="text-slate-300 font-body text-sm leading-relaxed">
+                        ระยะทางสั้นที่สุดที่ความหนาแน่นของคู่คูเปอร์ ($|\psi|^2$) สามารถเปลี่ยนแปลงได้โดยไม่เสียพลังงานมากเกินไป เปรียบเสมือนขนาดของคู่คูเปอร์
+                    </p>
+                </div>
+
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-violet-400 font-bold text-base">ความลึกการทะลุผ่าน</span>
+                        <span class="px-2 py-0.5 rounded bg-violet-400/15 text-violet-300 font-mono text-xs font-bold">$\lambda(T)$</span>
+                    </div>
+                    <p class="text-xs text-slate-400">London Penetration Depth</p>
+                    <p class="text-slate-300 font-body text-sm leading-relaxed">
+                        ระยะทางที่สนามแม่เหล็กภายนอกสามารถแทรกซึมเข้าไปใต้ผิวของตัวนำยวดยิ่งได้ก่อนจะถูกกระแสผิวหักล้างจนเป็นศูนย์
+                    </p>
+                </div>
+
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-emerald-400/30 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-emerald-400 font-bold text-base">พารามิเตอร์ GL</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-400/15 text-emerald-300 font-mono text-xs font-bold">$\kappa = \lambda / \xi$</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Ginzburg-Landau Parameter</p>
+                    <p class="text-slate-300 font-body text-sm leading-relaxed">
+                        อัตราส่วนสำคัญที่ใช้อธิบายและจำแนกชนิดตัวนำยวดยิ่งได้อย่างแม่นยำ: ถ้า <strong>$\kappa < 1/\sqrt{2}$ เป็น Type I</strong> และถ้า <strong>$\kappa > 1/\sqrt{2}$ เป็น Type II</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Lab: จำลองศักย์พลังงาน Ginzburg-Landau (Mexican Hat Potential) & Parameter kappa -->
+            <div class="bg-navy-950/85 rounded-2xl p-5 border border-emerald-400/25 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Interactive Simulation 2 • Phase Transition</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white">จำลองการเปลี่ยนเฟสของพลังงานอิสระ Ginzburg-Landau ($f_s - f_n$)</h3>
+                    </div>
+                    <div id="gl-state-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                        สถานะตัวนำยวดยิ่ง ($T < T_c$) • เกิดคู่คูเปอร์ $|\psi| > 0$
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-7">
+                        <canvas id="glCanvas" class="w-full h-56 rounded-xl bg-navy-900/90 border border-slate-800"></canvas>
+                    </div>
+                    <div class="lg:col-span-5 space-y-4 bg-navy-900/70 p-4 rounded-xl border border-slate-800">
+                        <!-- ตัวปรับอุณหภูมิ T/Tc -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-300 font-semibold">อุณหภูมิสัมพัทธ์ ($T / T_c$)</span>
+                                <span id="gl-temp-val" class="font-mono font-bold text-sky-400">0.50 $T_c$</span>
+                            </div>
+                            <input id="gl-temp-slider" type="range" min="0.10" max="1.40" step="0.02" value="0.50" oninput="updateGLSim()" class="w-full cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                                <span>0.1 $T_c$ (เย็นจัด)</span>
+                                <span class="text-amber-400">1.0 $T_c$ (จุดวิกฤต)</span>
+                                <span>1.4 $T_c$ (ปกติ)</span>
+                            </div>
+                        </div>
+
+                        <!-- ตัวปรับค่า kappa -->
+                        <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-300 font-semibold">ค่าพารามิเตอร์ $\kappa = \lambda / \xi$</span>
+                                <span id="gl-kappa-val" class="font-mono font-bold text-violet-400">1.50 (Type II)</span>
+                            </div>
+                            <input id="gl-kappa-slider" type="range" min="0.10" max="2.50" step="0.05" value="1.50" oninput="updateGLSim()" class="w-full cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                                <span>0.1 (Type I)</span>
+                                <span class="text-emerald-400">$1/\sqrt{2} \approx 0.707$</span>
+                                <span>2.5 (Type II)</span>
+                            </div>
+                        </div>
+
+                        <p id="gl-sim-explanation" class="text-xs text-slate-300 font-body leading-relaxed bg-navy-950/80 p-3 rounded-lg border border-slate-800">
+                            เมื่อ $T < T_c$ ค่า $\alpha(T) < 0$ ทำให้กราฟพลังงานมีจุดต่ำสุด 2 ข้าง (Symmetry Breaking) อิเล็กตรอนจับคู่กันเกิดความหนาแน่นคู่คูเปอร์ $|\psi|^2 > 0$ และมีพลังงานต่ำกว่าสถานะปกติ
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 3 ปัจจัยวิกฤต (CRITICAL SURFACE) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-amber-400"></span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">3. ปัจจัยที่ทำลายสภาพตัวนำยวดยิ่ง (Critical Limits)</h2>
+            </div>
+            <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                การรักษาสภาพตัวนำยวดยิ่งไม่ได้ขึ้นอยู่กับความเย็นเพียงอย่างเดียว แต่ต้องควบคุมตัวแปรสำคัญ 3 ค่าให้อยู่ภายใน <strong>"พื้นผิววิกฤต (Critical Surface)"</strong> หากค่าใดค่าหนึ่งเกินขีดจำกัด วัสดุจะกลับคืนสู่สภาพตัวนำปกติทันที:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-cyan-400/25">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-cyan-400 font-bold text-lg">1. อุณหภูมิวิกฤต</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-cyan-400/15 text-cyan-300 font-mono font-bold text-sm">$T_c$</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-2">Critical Temperature (หน่วย: เคลวิน, K)</p>
+                    <p class="text-slate-300 font-body text-sm leading-relaxed">
+                        อุณหภูมิสูงสุดที่วัสดุยังคงสภาพตัวนำยวดยิ่งได้ หากอุณหภูมิสูงกว่า $T_c$ พลังงานความร้อนจะทำลายพันธะของคู่คูเปอร์จนแตกออกจากกัน
+                    </p>
+                </div>
+
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-violet-400/25">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-violet-400 font-bold text-lg">2. สนามแม่เหล็กวิกฤต</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-violet-400/15 text-violet-300 font-mono font-bold text-sm">$H_c$</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-2">Critical Magnetic Field (หน่วย: เทสลา, T)</p>
+                    <p class="text-slate-300 font-body text-sm leading-relaxed">
+                        ความเข้มสนามแม่เหล็กภายนอกสูงสุดที่ตัวนำยวดยิ่งต้านทานได้ หากสนามแม่เหล็กแรงเกิน $H_c$ เส้นแรงแม่เหล็กจะทะลุเข้าทำลายสภาพตัวนำยวดยิ่ง
+                    </p>
+                </div>
+
+                <div class="bg-navy-950/75 rounded-2xl p-5 border border-emerald-400/25">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-emerald-400 font-bold text-lg">3. ความหนาแน่นกระแสวิกฤต</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-400/15 text-emerald-300 font-mono font-bold text-sm">$J_c$</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-2">Critical Current Density (หน่วย: $\text{A/m}^2$)</p>
+                    <p class="text-slate-300 font-body text-sm leading-relaxed">
+                        ปริมาณกระแสไฟฟ้าสูงสุดต่อพื้นที่หน้าตัดที่ไหลผ่านได้ เพราะกระแสไฟฟ้าที่มากเกินไปจะสร้างสนามแม่เหล็กและพลังงานจลน์สูงจนทำลายคู่คูเปอร์เอง
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ประเภทของตัวนำยวดยิ่ง (TYPE I vs TYPE II) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-violet-400"></span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">4. ประเภทของตัวนำยวดยิ่ง: Type I และ Type II</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Type I -->
+                <div class="bg-navy-950/75 rounded-2xl p-6 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-400/15 text-cyan-400 border border-cyan-400/30">Type I ($\kappa < 1/\sqrt{2}$)</span>
+                        <span class="text-xs text-slate-400">กลุ่มโลหะบริสุทธิ์</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">ตัวนำยวดยิ่งประเภทที่ 1</h3>
+                    <ul class="space-y-2 text-sm text-slate-300 font-body list-disc pl-5">
+                        <li><strong>ตัวอย่างวัสดุ:</strong> ปรอท (Hg), ตะกั่ว (Pb), ดีบุก (Sn), อะลูมิเนียม (Al)</li>
+                        <li><strong>พฤติกรรมแม่เหล็ก:</strong> ผลักสนามแม่เหล็กออกทั้งหมดอย่างสมบูรณ์ (Meissner Effect) จนกว่าสนามแม่เหล็กจะถึงค่าวิกฤต $H_c$ แล้วสูญเสียสภาพตัวนำยวดยิ่งทันที</li>
+                        <li><strong>ข้อจำกัด:</strong> มีค่า $T_c$ และ $H_c$ ต่ำมาก จึงไม่เหมาะกับการนำไปสร้างแม่เหล็กกำลังสูงในงานอุตสาหกรรม</li>
+                    </ul>
+                </div>
+
+                <!-- Type II -->
+                <div class="bg-navy-950/75 rounded-2xl p-6 border border-violet-400/30 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-violet-400/15 text-violet-400 border border-violet-400/30">Type II ($\kappa > 1/\sqrt{2}$)</span>
+                        <span class="text-xs text-slate-400">กลุ่มอัลลอยและเซรามิก</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">ตัวนำยวดยิ่งประเภทที่ 2 (ใช้งานจริงในอุตสาหกรรม)</h3>
+                    <ul class="space-y-2 text-sm text-slate-300 font-body list-disc pl-5">
+                        <li><strong>ตัวอย่างวัสดุ:</strong> ไนโอเบียม-ไทเทเนียม ($\text{NbTi}$), $\text{Nb}_3\text{Sn}$, $\text{YBCO}$</li>
+                        <li><strong>สถานะผสม (Vortex State):</strong> ทำนายโดย Abrikosov จากทฤษฎี Ginzburg-Landau มีค่าสนามแม่เหล็กวิกฤต 2 ค่า ($H_{c1}$ และ $H_{c2}$) ยอมให้เส้นแรงแม่เหล็กบางส่วนทะลุผ่านเป็นท่อขนาดจิ๋ว (Flux Vortices) ในขณะที่เนื้อวัสดุโดยรอบยังคงเป็นตัวนำยวดยิ่ง</li>
+                        <li><strong>ปรากฏการณ์ Flux Pinning:</strong> ท่อสนามแม่เหล็กถูกตรึงไว้กับโครงสร้างวัสดุ ทำให้แม่เหล็กลอยตัวได้อย่างเสถียรไม่ไถลหลุด (Quantum Locking) และทนสนามแม่เหล็กสูงมากได้</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. หัวข้อและสื่อการเรียนรู้เพิ่มเติม ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-cyan-400"></span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">5. หัวข้อและสื่อการเรียนรู้เพิ่มเติม</h2>
+            </div>
+
+            <div id="labs-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== แถบนำทางท้ายหน้า (NAVIGATION FOOTER) ==================== -->
+        <footer class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-slate-800">
+            <a href="sc-overview.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 transition">
+                <i class="fa-solid fa-arrow-left text-sky-400"></i>
+                <span>กลับหน้าภาพรวม (Overview)</span>
+            </a>
+            <div class="text-xs text-slate-400 font-body text-center">
+                ชุดสื่อการเรียนรู้ฟิสิกส์สมัยใหม่ • เรื่อง ตัวนำยวดยิ่ง (Superconductor)
+            </div>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 text-sky-300 text-xs sm:text-sm font-semibold border border-sky-400/30 transition">
+                <span>กลับขึ้นด้านบน</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </footer>
+
+    </div>
+
+    <script>
+        // ==================== 1. LATTICE & COOPER PAIR SIMULATION ====================
+        const canvas = document.getElementById('latticeCanvas');
+        const ctx = canvas.getContext('2d');
+        let mode = 'normal'; // 'normal' or 'super'
+        let width = 600, height = 240;
+        let isPaused = false;
+        let simTime = 0;
+        let lastFrameTime = performance.now();
+
+        const normalElectrons = [];
+        function initNormalElectrons() {
+            normalElectrons.length = 0;
+            for (let i = 0; i < 14; i++) {
+                normalElectrons.push({
+                    x: Math.random() * width,
+                    y: 32 + Math.random() * (height - 64),
+                    vx: 1.8 + Math.random() * 1.5,
+                    vy: (Math.random() - 0.5) * 2.5
+                });
+            }
+        }
+
+        function resizeCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            width = rect.width;
+            height = rect.height;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (normalElectrons.length === 0) {
+                initNormalElectrons();
+            }
+        }
+
+        function togglePauseAnim() {
+            isPaused = !isPaused;
+            const btn = document.getElementById('togglePauseBtn');
+            if (btn) {
+                btn.innerHTML = isPaused
+                    ? '<i class="fa-solid fa-play mr-1"></i> เล่นต่อ'
+                    : '<i class="fa-solid fa-pause mr-1"></i> หยุดชั่วคราว';
+            }
+            if (!isPaused) {
+                lastFrameTime = performance.now();
+            }
+        }
+
+        function setLatticeMode(newMode) {
+            mode = newMode;
+            isPaused = false;
+            simTime = 0;
+            lastFrameTime = performance.now();
+
+            const btnNormal = document.getElementById('btn-normal-mode');
+            const btnSuper = document.getElementById('btn-sc-mode');
+            const desc = document.getElementById('lattice-desc');
+            const statusBar = document.getElementById('sc-status-bar');
+            const legendPhonon = document.getElementById('legend-phonon');
+            const toggleBtn = document.getElementById('togglePauseBtn');
+            if (toggleBtn) {
+                toggleBtn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> หยุดชั่วคราว';
+            }
+
+            if (mode === 'normal') {
+                btnNormal.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-navy-950 transition';
+                btnSuper.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition';
+                if (statusBar) {
+                    statusBar.classList.add('hidden');
+                    statusBar.classList.remove('flex');
+                }
+                if (legendPhonon) legendPhonon.classList.add('hidden');
+                desc.className = 'text-xs sm:text-sm text-amber-300 font-body';
+                desc.innerHTML = '<strong>สถานะปกติ:</strong> อะตอมสั่นอย่างรุนแรง อิเล็กตรอนเดี่ยว (สีเหลือง) เคลื่อนที่สะเปะสะปะและชนกับอะตอม ทำให้เกิดความร้อนและความต้านทานไฟฟ้า';
+                initNormalElectrons();
+            } else {
+                btnSuper.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-400 text-navy-950 transition';
+                btnNormal.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 text-slate-300 hover:text-white border border-slate-700 transition';
+                if (statusBar) {
+                    statusBar.classList.remove('hidden');
+                    statusBar.classList.add('flex');
+                }
+                if (legendPhonon) legendPhonon.classList.remove('hidden');
+                desc.className = 'text-xs sm:text-sm text-sky-300 font-body';
+                desc.innerHTML = '<strong>สถานะตัวนำยวดยิ่ง:</strong> อิเล็กตรอนตัวที่ 1 ดึงดูดไอออนบวกของแลตทิซให้ขยับเข้าหากันเกิดคลื่นโฟนอน (Phonon) และดึงดูดอิเล็กตรอนตัวที่ 2 ที่มี<strong>โมเมนตัมสวนทิศกัน (k, -k)</strong> ให้จับคู่เป็น <strong>คู่คูเปอร์ (Cooper Pair)</strong> เคลื่อนที่ผ่านโครงผลึกได้โดยไร้แรงต้าน';
+            }
+        }
+
+        function drawArrow(ctx, x1, y1, x2, y2, color) {
+            const angle = Math.atan2(y2 - y1, x2 - x1);
+            const headLen = 5.5;
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animate(now) {
+            const dt = (now - lastFrameTime) / 1000;
+            lastFrameTime = now;
+            if (!isPaused) {
+                simTime += dt;
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (mode === 'normal') {
+                const cols = Math.max(7, Math.floor(width / 70));
+                const rows = 4;
+                const spacingX = width / cols;
+                const spacingY = height / (rows + 1);
+
+                for (let r = 1; r <= rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const baseX = c * spacingX + spacingX * 0.5;
+                        const baseY = r * spacingY;
+
+                        const amp = 4.5;
+                        const jx = baseX + Math.sin(simTime * 11 + c + r) * amp;
+                        const jy = baseY + Math.cos(simTime * 12.5 + c * 2) * amp;
+
+                        ctx.beginPath();
+                        ctx.arc(jx, jy, 9, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(244, 63, 94, 0.25)';
+                        ctx.fill();
+                        ctx.strokeStyle = '#fb7185';
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 11px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('+', jx, jy);
+                    }
+                }
+
+                normalElectrons.forEach(e => {
+                    if (!isPaused) {
+                        e.x += e.vx;
+                        e.y += e.vy;
+
+                        if (Math.random() < 0.06) {
+                            e.vy = (Math.random() - 0.5) * 3.5;
+                            e.vx = 0.8 + Math.random() * 2.2;
+                        }
+                        if (e.y < 18 || e.y > height - 18) e.vy *= -1;
+                        if (e.x > width + 10) e.x = -10;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(e.x, e.y, 5.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fill();
+                });
+            } else {
+                const cycle = 11.0;
+                const t = simTime % cycle;
+                const phaseBadge = document.getElementById('cooper-phase-badge');
+
+                let e1 = { x: 0, y: height * 0.5, vx: 1, visible: true };
+                let e2 = { x: 0, y: height * 0.5, vx: -1, visible: false };
+                let phononCenter = { x: width * 0.5, y: height * 0.5, strength: 0 };
+                let paired = false;
+                let pairCenterX = width * 0.5;
+
+                if (t < 3.6) {
+                    const p = t / 3.6;
+                    const ease = 1 - Math.pow(1 - p, 2);
+                    e1.x = width * (0.12 + 0.34 * ease);
+                    e1.y = height * 0.44;
+                    e1.vx = 1;
+                    phononCenter = { x: e1.x - 10, y: height * 0.5, strength: Math.min(1, p * 1.4) };
+
+                    if (phaseBadge) {
+                        phaseBadge.textContent = "1. e⁻ ตัวที่ 1 ดึงดูดไอออนบวกของแลตทิซเกิดคลื่นโฟนอน (Phonon)";
+                    }
+                } else if (t < 6.8) {
+                    const p = (t - 3.6) / 3.2;
+                    const ease = 1 - Math.pow(1 - p, 2);
+                    e1.x = width * 0.46;
+                    e1.y = height * 0.44;
+                    e1.vx = 1;
+
+                    e2.visible = true;
+                    e2.x = width * (0.88 - 0.34 * ease);
+                    e2.y = height * 0.56;
+                    e2.vx = -1;
+
+                    phononCenter = { x: width * 0.5, y: height * 0.5, strength: 1.0 };
+
+                    if (phaseBadge) {
+                        phaseBadge.textContent = "2. e⁻ ตัวที่ 2 เคลื่อนที่สวนทางเข้าหาบริเวณประจุบวกหนาแน่น";
+                    }
+                } else {
+                    paired = true;
+                    const p = (t - 6.8) / 4.2;
+                    pairCenterX = width * (0.50 + 0.34 * p);
+                    const oscAngle = p * Math.PI * 3.0;
+                    const rx = 28;
+                    const ry = 17;
+
+                    const dx = Math.cos(oscAngle) * rx;
+                    const dy = Math.sin(oscAngle) * ry;
+                    const vxRel = -Math.sin(oscAngle);
+
+                    e1.x = pairCenterX + dx;
+                    e1.y = height * 0.5 + dy;
+                    e1.vx = vxRel >= 0 ? 1 : -1;
+
+                    e2.visible = true;
+                    e2.x = pairCenterX - dx;
+                    e2.y = height * 0.5 - dy;
+                    e2.vx = -e1.vx;
+
+                    phononCenter = { x: pairCenterX, y: height * 0.5, strength: 1.0 };
+
+                    if (phaseBadge) {
+                        phaseBadge.textContent = "3. จับคู่เป็นคู่คูเปอร์ (โมเมนตัมตรงข้ามกัน) เคลื่อนที่ไร้แรงต้าน";
+                    }
+                }
+
+                const cols = 13;
+                const rows = 5;
+                const padX = 36;
+                const padY = 26;
+                const stepX = (width - padX * 2) / (cols - 1);
+                const stepY = (height - padY * 2) / (rows - 1);
+
+                const grid = [];
+                for (let r = 0; r < rows; r++) {
+                    const rowNodes = [];
+                    for (let c = 0; c < cols; c++) {
+                        const baseX = padX + c * stepX;
+                        const baseY = padY + r * stepY;
+
+                        const dx = phononCenter.x - baseX;
+                        const dy = phononCenter.y - baseY;
+                        const dist = Math.hypot(dx, dy);
+                        const radius = 92;
+                        let pull = 0;
+                        if (dist > 1 && dist < radius && phononCenter.strength > 0) {
+                            const falloff = Math.sin((1 - dist / radius) * Math.PI);
+                            pull = 11 * falloff * phononCenter.strength;
+                        }
+                        const jitterX = Math.sin(simTime * 5 + c * 1.1 + r) * 1.1;
+                        const jitterY = Math.cos(simTime * 4.5 + r * 1.3 + c) * 1.1;
+
+                        rowNodes.push({
+                            x: baseX + (dist > 1 ? (dx / dist) * pull : 0) + jitterX,
+                            y: baseY + (dist > 1 ? (dy / dist) * pull : 0) + jitterY,
+                            compression: pull / 11
+                        });
+                    }
+                    grid.push(rowNodes);
+                }
+
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+                ctx.lineWidth = 1;
+                for (let r = 0; r < rows; r++) {
+                    ctx.beginPath();
+                    for (let c = 0; c < cols; c++) {
+                        const pt = grid[r][c];
+                        if (c === 0) ctx.moveTo(pt.x, pt.y);
+                        else ctx.lineTo(pt.x, pt.y);
+                    }
+                    ctx.stroke();
+                }
+                for (let c = 0; c < cols; c++) {
+                    ctx.beginPath();
+                    for (let r = 0; r < rows; r++) {
+                        const pt = grid[r][c];
+                        if (r === 0) ctx.moveTo(pt.x, pt.y);
+                        else ctx.lineTo(pt.x, pt.y);
+                    }
+                    ctx.stroke();
+                }
+
+                if (phononCenter.strength > 0.05) {
+                    const grad = ctx.createRadialGradient(
+                        phononCenter.x, phononCenter.y, 4,
+                        phononCenter.x, phononCenter.y, 60
+                    );
+                    grad.addColorStop(0, `rgba(56, 189, 248, ${0.35 * phononCenter.strength})`);
+                    grad.addColorStop(0.6, `rgba(129, 140, 248, ${0.16 * phononCenter.strength})`);
+                    grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(phononCenter.x, phononCenter.y, 60, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const pt = grid[r][c];
+                        const glow = pt.compression > 0.35;
+                        ctx.fillStyle = glow ? "#fb7185" : "#e11d48";
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, glow ? 6.5 : 5.2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (glow) {
+                            ctx.strokeStyle = "rgba(251, 113, 133, 0.55)";
+                            ctx.lineWidth = 1.5;
+                            ctx.beginPath();
+                            ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
+                            ctx.stroke();
+                        }
+
+                        ctx.strokeStyle = "#ffffff";
+                        ctx.lineWidth = 1.2;
+                        ctx.beginPath();
+                        ctx.moveTo(pt.x - 2.6, pt.y);
+                        ctx.lineTo(pt.x + 2.6, pt.y);
+                        ctx.moveTo(pt.x, pt.y - 2.6);
+                        ctx.lineTo(pt.x, pt.y + 2.6);
+                        ctx.stroke();
+                    }
+                }
+
+                if (paired && e2.visible) {
+                    ctx.save();
+                    ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
+                    ctx.setLineDash([4, 4]);
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(pairCenterX, height * 0.5, 44, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.setLineDash([]);
+                    ctx.strokeStyle = "#38bdf8";
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    const steps = 10;
+                    for (let i = 0; i <= steps; i++) {
+                        const frac = i / steps;
+                        const lx = e1.x + (e2.x - e1.x) * frac;
+                        const ly = e1.y + (e2.y - e1.y) * frac + (i === 0 || i === steps ? 0 : (i % 2 === 0 ? 4 : -4));
+                        if (i === 0) ctx.moveTo(lx, ly);
+                        else ctx.lineTo(lx, ly);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ctx.fillStyle = "#fde047";
+                    ctx.font = "bold 11px Prompt, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("Cooper Pair (R = 0)", pairCenterX, height * 0.5 - 50);
+                }
+
+                function renderElectron(el, badgeText) {
+                    if (!el.visible) return;
+
+                    ctx.fillStyle = "rgba(250, 204, 21, 0.25)";
+                    ctx.beginPath();
+                    ctx.arc(el.x, el.y, 13, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#facc15";
+                    ctx.strokeStyle = "#0b1120";
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.arc(el.x, el.y, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#0b1120";
+                    ctx.font = "bold 9px Prompt, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText("e⁻", el.x, el.y + 0.5);
+
+                    const arrowOffset = el.vx > 0 ? 22 : -22;
+                    drawArrow(ctx, el.x + (el.vx > 0 ? 10 : -10), el.y, el.x + arrowOffset + (el.vx > 0 ? 8 : -8), el.y, "#fde047");
+
+                    ctx.fillStyle = "#fef08a";
+                    ctx.font = "600 10px Prompt, sans-serif";
+                    ctx.textBaseline = "alphabetic";
+                    ctx.fillText(badgeText, el.x, el.y - 14);
+                }
+
+                renderElectron(e1, "p₁ (+k, ↑)");
+                renderElectron(e2, "p₂ (-k, ↓)");
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // ==================== 2. GINZBURG-LANDAU FREE ENERGY SIMULATION ====================
+        const glCanvas = document.getElementById('glCanvas');
+        const glCtx = glCanvas.getContext('2d');
+        let glW = 450, glH = 224;
+
+        function resizeGLCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = glCanvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            glW = rect.width;
+            glH = rect.height;
+            glCanvas.width = glW * dpr;
+            glCanvas.height = glH * dpr;
+            glCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateGLSim();
+        }
+
+        function updateGLSim() {
+            const tempSlider = document.getElementById('gl-temp-slider');
+            const kappaSlider = document.getElementById('gl-kappa-slider');
+            if (!tempSlider || !kappaSlider) return;
+
+            const tRatio = parseFloat(tempSlider.value); // T / Tc
+            const kappa = parseFloat(kappaSlider.value);
+            const invSqrt2 = 1 / Math.sqrt(2);
+
+            document.getElementById('gl-temp-val').textContent = `${tRatio.toFixed(2)} Tc`;
+            const isTypeII = kappa > invSqrt2;
+            const kappaLabel = document.getElementById('gl-kappa-val');
+            kappaLabel.textContent = `${kappa.toFixed(2)} (${isTypeII ? 'Type II' : 'Type I'})`;
+            kappaLabel.className = `font-mono font-bold ${isTypeII ? 'text-violet-400' : 'text-cyan-400'}`;
+
+            const statePill = document.getElementById('gl-state-pill');
+            const explanation = document.getElementById('gl-sim-explanation');
+
+            if (tRatio < 1.0) {
+                statePill.textContent = "สถานะตัวนำยวดยิ่ง (T < Tc) • เกิดคู่คูเปอร์ |ψ| > 0";
+                statePill.className = "px-3 py-1 rounded-full text-xs font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30";
+                explanation.innerHTML = `เมื่อ <strong>T = ${tRatio.toFixed(2)} T<sub>c</sub> (&lt; T<sub>c</sub>)</strong> ค่า &alpha;(T) &lt; 0 กราฟพลังงานอิสระมีจุดต่ำสุด 2 ข้าง (Symmetry Breaking) ระบบลดพลังงานลงโดยสร้างคู่คูเปอร์ (|&psi;|<sup>2</sup> &gt; 0) และมีค่า <strong>&kappa; = ${kappa.toFixed(2)}</strong> จัดเป็น <strong>${isTypeII ? 'Type II (เกิด Vortex State ได้)' : 'Type I (ผลักสนามแม่เหล็กสมบูรณ์)'}</strong>`;
+            } else if (Math.abs(tRatio - 1.0) < 0.015) {
+                statePill.textContent = "จุดเปลี่ยนเฟสวิกฤต (T = Tc) • α(T) = 0";
+                statePill.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30";
+                explanation.innerHTML = `ที่ <strong>T = T<sub>c</sub></strong> ค่า &alpha;(T) = 0 เป็นจุดเปลี่ยนเฟสระดับที่ 2 (Second-Order Phase Transition) ความหนาแน่นคู่คูเปอร์กำลังเริ่มต้นก่อตัวจากศูนย์`;
+            } else {
+                statePill.textContent = "สถานะตัวนำปกติ (T > Tc) • ไม่เกิดคู่คูเปอร์ ψ = 0";
+                statePill.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-400/15 text-rose-300 border border-rose-400/30";
+                explanation.innerHTML = `เมื่อ <strong>T = ${tRatio.toFixed(2)} T<sub>c</sub> (&gt; T<sub>c</sub>)</strong> ค่า &alpha;(T) &gt; 0 จุดต่ำสุดของพลังงานอยู่ที่ <strong>&psi; = 0</strong> เท่านั้น พลังงานความร้อนทำลายคู่คูเปอร์จนหมด วัสดุกลับเป็นโลหะปกติ`;
+            }
+
+            // วาดกราฟ f_s - f_n = alpha * psi^2 + (beta/2) * psi^4
+            glCtx.clearRect(0, 0, glW, glH);
+
+            const cx = glW * 0.5;
+            const cy = glH * 0.56;
+            const scaleX = glW * 0.30;
+            const scaleY = glH * 0.48;
+
+            // เส้นแกนอ้างอิง
+            glCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+            glCtx.lineWidth = 1;
+            glCtx.beginPath();
+            glCtx.moveTo(24, cy);
+            glCtx.lineTo(glW - 24, cy);
+            glCtx.moveTo(cx, 18);
+            glCtx.lineTo(cx, glH - 18);
+            glCtx.stroke();
+
+            // ป้ายแกน
+            glCtx.fillStyle = "#94a3b8";
+            glCtx.font = "11px Prompt, sans-serif";
+            glCtx.textAlign = "right";
+            glCtx.fillText("Order Parameter (ψ)", glW - 26, cy - 6);
+            glCtx.textAlign = "left";
+            glCtx.fillText("พลังงานอิสระ Δf", cx + 8, 26);
+
+            // วาดเส้นโค้งพลังงาน Ginzburg-Landau
+            const alpha = tRatio - 1.0; // -0.9 to +0.4
+            const beta = 1.0;
+
+            glCtx.save();
+            glCtx.strokeStyle = tRatio < 1.0 ? "#38bdf8" : "#fb7185";
+            glCtx.lineWidth = 2.8;
+            glCtx.beginPath();
+
+            let first = true;
+            for (let px = 28; px <= glW - 28; px += 2) {
+                const psi = (px - cx) / scaleX;
+                const df = alpha * psi * psi + 0.5 * beta * Math.pow(psi, 4);
+                const py = cy - df * scaleY;
+                if (py >= 10 && py <= glH - 10) {
+                    if (first) {
+                        glCtx.moveTo(px, py);
+                        first = false;
+                    } else {
+                        glCtx.lineTo(px, py);
+                    }
+                }
+            }
+            glCtx.stroke();
+            glCtx.restore();
+
+            // วาดจุดสมดุล (Minimum Energy State)
+            if (alpha < 0) {
+                const psiMin = Math.sqrt(-alpha / beta);
+                const dfMin = alpha * psiMin * psiMin + 0.5 * beta * Math.pow(psiMin, 4);
+                const pyMin = cy - dfMin * scaleY;
+
+                [-psiMin, psiMin].forEach((pm, i) => {
+                    const pxMin = cx + pm * scaleX;
+                    glCtx.fillStyle = "rgba(56, 189, 248, 0.25)";
+                    glCtx.beginPath();
+                    glCtx.arc(pxMin, pyMin, 11, 0, Math.PI * 2);
+                    glCtx.fill();
+
+                    glCtx.fillStyle = "#fde047";
+                    glCtx.beginPath();
+                    glCtx.arc(pxMin, pyMin, 5.5, 0, Math.PI * 2);
+                    glCtx.fill();
+
+                    if (i === 1) {
+                        glCtx.fillStyle = "#fde047";
+                        glCtx.font = "bold 10px Prompt, sans-serif";
+                        glCtx.textAlign = "center";
+                        glCtx.fillText(`|ψ| = ${psiMin.toFixed(2)}`, pxMin, pyMin + 18);
+                    }
+                });
+            } else {
+                glCtx.fillStyle = "rgba(251, 113, 133, 0.28)";
+                glCtx.beginPath();
+                glCtx.arc(cx, cy, 11, 0, Math.PI * 2);
+                glCtx.fill();
+
+                glCtx.fillStyle = "#fb7185";
+                glCtx.beginPath();
+                glCtx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+                glCtx.fill();
+
+                glCtx.fillStyle = "#fda4af";
+                glCtx.font = "bold 10px Prompt, sans-serif";
+                glCtx.textAlign = "center";
+                glCtx.fillText("ψ = 0 (ปกติ)", cx, cy + 18);
+            }
+        }
+
+        // ==================== 3. LEARNING RESOURCES (LABS ARRAY) ====================
+        const labs = [
+            { title: "📚 บทความความรู้", url: "pk-m-2.html" }
+        ];
+
+        function renderLabs() {
+            const grid = document.getElementById('labs-grid');
+            if (!grid) return;
+            grid.innerHTML = labs.map(item => `
+                <a href="${item.url}" class="bg-navy-950/75 hover:bg-navy-900 rounded-2xl p-5 border border-slate-800 hover:border-sky-400/50 transition flex items-center justify-between gap-3 group">
+                    <span class="font-bold text-white group-hover:text-sky-400 text-base transition">${item.title}</span>
+                    <i class="fa-solid fa-arrow-right text-slate-500 group-hover:text-sky-400 group-hover:translate-x-1 transition"></i>
+                </a>
+            `).join('');
+        }
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            resizeGLCanvas();
+            initNormalElectrons();
+            renderLabs();
+            lastFrameTime = performance.now();
+            requestAnimationFrame(animate);
+        });
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            resizeGLCanvas();
+        });
+    </script>
+</body>
+</html>

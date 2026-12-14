@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก (Home / Overview) - ตัวนำยวดยิ่ง (Superconductor)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060a14',
+                            900: '#0b1120',
+                            800: '#131c31',
+                            700: '#1e293b',
+                        },
+                        cyan: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        violet: {
+                            400: '#818cf8',
+                            500: '#6366f1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .bg-science-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(19, 28, 49, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-science-grid min-h-screen antialiased selection:bg-cyan-400 selection:text-navy-950">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 fade-in">
+
+        <!-- ==================== ส่วนหัวเรื่อง (HERO SECTION) ==================== -->
+        <header class="glass-card rounded-3xl p-7 sm:p-10 border-l-4 border-l-cyan-400 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/30 text-cyan-400 text-xs font-semibold mb-4">
+                <i class="fa-solid fa-bolt"></i>
+                <span>หัวข้อที่ 01 • บทนำและภาพรวม</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug mb-3">
+                ตัวนำยวดยิ่งคืออะไร? <span class="text-cyan-400">(What is a Superconductor?)</span>
+            </h1>
+            <p class="text-slate-300 font-body text-base sm:text-lg leading-relaxed">
+                <strong>ตัวนำยวดยิ่ง (Superconductor)</strong> คือ สสารหรือวัสดุที่แสดงพฤติกรรมทางไฟฟ้าและแม่เหล็กอันน่าทึ่งเมื่อถูกลดอุณหภูมิลงต่ำกว่าจุดเฉพาะที่เรียกว่า <strong>"อุณหภูมิวิกฤต (T<sub>c</sub>)"</strong> โดยจะมีสมบัติที่เด่น 2 ประการคือ ความต้านทานไฟฟ้าเป็นศูนย์อย่างทันทีทันใดและสามารถผลักเส้นแรงแม่เหล็กออกจากตัววัสดุได้ ทำให้เกิดปรากฏการณ์ที่สสารทั่วไปไม่สามารถทำได้
+            </p>
+        </header>
+
+        <!-- ==================== 2 คุณสมบัติมหัศจรรย์ ==================== -->
+        <section class="space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-cyan-400"></span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">2 คุณสมบัติมหัศจรรย์ของตัวนำยวดยิ่ง</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- คุณสมบัติที่ 1 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7 hover:border-cyan-400/45 transition">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xl mb-5">
+                        <i class="fa-solid fa-infinity"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+                        1. ความต้านทานไฟฟ้าเป็นศูนย์
+                        <span class="block text-xs font-normal text-cyan-400 mt-0.5">Zero Electrical Resistance (R = 0 Ω)</span>
+                    </h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        ในสายไฟทั่วไป (เช่น ทองแดง) อิเล็กตรอนจะชนกับอะตอมของโลหะทำให้เกิดความต้านทานและสูญเสียพลังงานเป็นความร้อน แต่ในสถานะตัวนำยวดยิ่ง กระแสไฟฟ้าสามารถไหลวนอยู่ในวงจรปิดได้ตลอดไป <strong>โดยไม่สูญเสียพลังงานแม้แต่น้อย</strong> แม้จะถอดแหล่งจ่ายไฟออกแล้วก็ตาม
+                    </p>
+                </div>
+
+                <!-- คุณสมบัติที่ 2 -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7 hover:border-violet-400/45 transition">
+                    <div class="w-12 h-12 rounded-xl bg-violet-400/15 border border-violet-400/30 flex items-center justify-center text-violet-400 text-xl mb-5">
+                        <i class="fa-solid fa-magnet"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+                        2. ปรากฏการณ์ไมส์เนอร์
+                        <span class="block text-xs font-normal text-violet-400 mt-0.5">Meissner Effect (Perfect Diamagnetism)</span>
+                    </h3>
+                    <p class="text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                        ค้นพบโดย <strong>วัลเทอร์ ไมส์เนอร์ (Walther Meissner)</strong> และ <strong>โรเบิร์ต ออคเซนเฟลด์ (Robert Ochsenfeld)</strong> ในปี ค.ศ. 1933 เมื่อตัวนำยวดยิ่งถูกทำให้เย็นต่ำกว่าอุณหภูมิวิกฤต จะเกิดสภาพไดอะแมกเนติกสมบูรณ์ (B = 0 ภายในวัสดุ) โดยจะเกิดกระแสไฟฟ้าที่ผิวหน้าต้านและผลักเส้นแรงแม่เหล็กให้ออกไปจากเนื้อสารจนหมด
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== เจาะลึกปรากฏการณ์ไมส์เนอร์ (ตามเนื้อหาวิกิพีเดีย) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-violet-400/25 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-violet-400"></span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">เจาะลึก: ปรากฏการณ์ไมส์เนอร์ (Meissner Effect)</h2>
+                </div>
+                <span class="text-xs font-mono text-violet-300 bg-violet-400/10 px-3 py-1 rounded-lg border border-violet-400/25">
+                    ค้นพบ ค.ศ. 1933 • Meissner &amp; Ochsenfeld
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- คำอธิบายทางฟิสิกส์ -->
+                <div class="lg:col-span-7 space-y-4 text-slate-300 font-body text-sm sm:text-base leading-relaxed">
+                    <p>
+                        <strong>ปรากฏการณ์ไมส์เนอร์ (Meissner Effect)</strong> คือ ปรากฏการณ์ของตัวนำยวดยิ่งที่วางไว้ในบริเวณที่มีสนามเเม่เหล็ก  เมื่อวัสดุถูกทำให้เย็นลงจนต่ำกว่าอุณหภูมิวิกฤต (T<sub>c</sub>) ตัวนำยวดยิ่งจะเปลี่ยนสถานะเข้าสู่สถานะนำยวดยิ่ง  เส้นแรงแม่เหล็กจะถูกผลักออกจากตัวนำยวดยิ่งเกือบทั้งหมด โดยมีบางส่วนสามารถผ่านเข้าไปได้เป็นชั้นผิวบางๆ เรียกว่า <em>ความลึกซาบซึมได้ของลอนดอน</em>)
+                    </p>
+                    <div class="bg-navy-950/75 rounded-2xl p-4 border border-slate-800 space-y-2 text-sm">
+                        <p class="font-sans font-semibold text-cyan-400">
+                            <i class="fa-solid fa-circle-info mr-1.5"></i> ความแตกต่างสำคัญ: ตัวนำยวดยิ่ง ≠ ตัวนำที่สมบูรณ์ (Perfect Conductor)
+                        </p>
+                        <p class="text-slate-300">
+                            ตามกฎการเหนี่ยวนำของฟาราเดย์ หากเป็นเพียง "ตัวนำที่สมบูรณ์" คือมีความต้านทานไฟฟ้าเป็นศูนย์ สนามแม่เหล็กที่ผ่านอยู่ก่อนลดอุณหภูมิจะถูกกักขังไว้ภายใน แต่ใน <strong>ตัวนำยวดยิ่ง</strong> เมื่อเปิดสนามแม่เหล็กเเล้วลดอุณหภูมิ <strong>เส้นแรงแม่เหล็กจะถูกขับไล่ออกไปเสมอ โดยในสภาพนำยวดยิ่งที่สมบูรณ์จะมีสนามเเม่เหล็กภายในเป็นศูนย์ (B = 0)</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- แผนภาพเปรียบเทียบเส้นแรงแม่เหล็ก (SVG Diagram) -->
+                <div class="lg:col-span-5 bg-navy-950/90 rounded-2xl p-5 border border-slate-800 space-y-3">
+                    <span class="block text-xs text-center font-semibold text-slate-300">แผนภาพเส้นแรงแม่เหล็ก (Magnetic Flux Lines)</span>
+                    <svg viewBox="0 0 360 180" class="w-full h-auto" aria-label="แผนภาพเปรียบเทียบปรากฏการณ์ไมส์เนอร์">
+                        <defs>
+                            <!-- หัวลูกศรสีเหลืองสำหรับสถานะปกติ -->
+                            <marker id="arrow-normal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fbbf24" />
+                            </marker>
+                            <!-- หัวลูกศรสีฟ้าสำหรับสถานะไมส์เนอร์ -->
+                            <marker id="arrow-meissner" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8" />
+                            </marker>
+                        </defs>
+
+                        <!-- ซ้าย: T > Tc (สถานะปกติ) -->
+                        <g transform="translate(15, 10)">
+                            <text x="70" y="14" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle" font-family="Prompt, sans-serif">T &gt; Tc (สถานะปกติ)</text>
+                            <g stroke="#fbbf24" stroke-width="1.6" fill="none" opacity="0.9" marker-end="url(#arrow-normal)">
+                                <line x1="25" y1="28" x2="25" y2="136" />
+                                <line x1="48" y1="28" x2="48" y2="136" />
+                                <line x1="70" y1="28" x2="70" y2="136" />
+                                <line x1="92" y1="28" x2="92" y2="136" />
+                                <line x1="115" y1="28" x2="115" y2="136" />
+                            </g>
+                            <circle cx="70" cy="82" r="28" fill="#1e293b" fill-opacity="0.78" stroke="#94a3b8" stroke-width="2" />
+                            <text x="70" y="86" fill="#e2e8f0" font-size="10" font-weight="bold" text-anchor="middle">B &gt; 0</text>
+                            <text x="70" y="156" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">สนามแม่เหล็กทะลุผ่านได้</text>
+                        </g>
+
+                        <!-- เส้นแบ่งกลาง -->
+                        <line x1="180" y1="15" x2="180" y2="162" stroke="#334155" stroke-dasharray="4 4" />
+
+                        <!-- ขวา: T < Tc (ปรากฏการณ์ไมส์เนอร์) -->
+                        <g transform="translate(195, 10)">
+                            <text x="75" y="14" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle" font-family="Prompt, sans-serif">T &lt; Tc (ปรากฏการณ์ไมส์เนอร์)</text>
+                            <g stroke="#38bdf8" stroke-width="1.6" fill="none" marker-end="url(#arrow-meissner)">
+                                <path d="M 25,28 C 25,58 16,68 16,82 C 16,96 25,106 25,136" />
+                                <path d="M 48,28 C 48,54 30,63 30,82 C 30,101 48,110 48,136" />
+                                <path d="M 70,28 C 70,46 39,55 39,82 C 39,109 70,118 70,136" />
+                                <path d="M 92,28 C 92,54 114,63 114,82 C 114,101 92,110 92,136" />
+                                <path d="M 115,28 C 115,58 128,68 128,82 C 128,96 115,106 115,136" />
+                            </g>
+                            <circle cx="75" cy="82" r="28" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.2" />
+                            <text x="75" y="86" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">B = 0</text>
+                            <text x="75" y="156" fill="#7dd3fc" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">เส้นแรงแม่เหล็กถูกหักล้างจน B ภายในเป็นศูนย์</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ตารางเปรียบเทียบ ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-emerald-400"></span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">เปรียบเทียบ: ตัวนำไฟฟ้าทั่วไป vs ตัวนำยวดยิ่ง</h2>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm sm:text-base">
+                    <thead>
+                        <tr class="border-b border-slate-700 text-slate-300 bg-navy-950/60">
+                            <th class="py-3.5 px-4 font-semibold rounded-tl-xl">คุณสมบัติ</th>
+                            <th class="py-3.5 px-4 font-semibold text-amber-400">ตัวนำทั่วไป (เช่น ทองแดง, เงิน)</th>
+                            <th class="py-3.5 px-4 font-semibold text-cyan-400 rounded-tr-xl">ตัวนำยวดยิ่ง (Superconductor)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 font-body text-slate-300">
+                        <tr class="hover:bg-navy-800/40 transition">
+                            <td class="py-3.5 px-4 font-sans font-medium text-white">ความต้านทานไฟฟ้า</td>
+                            <td class="py-3.5 px-4">มีค่าความต้านทาน (ลดลงเมื่ออุณหภูมิลดลง โดยสามารถเท่ากับศุนย์ได้ที่ศูนย์สัมบูรณ์)</td>
+                            <td class="py-3.5 px-4 text-cyan-300 font-semibold">เป็นศูนย์อย่างสมบูรณ์ (R = 0) อย่างทันทีทันใด เมื่ออุณหภูมิต่ำกว่า T<sub>c</sub></td>
+                        </tr>
+                        <tr class="hover:bg-navy-800/40 transition">
+                            <td class="py-3.5 px-4 font-sans font-medium text-white">การสูญเสียพลังงาน</td>
+                            <td class="py-3.5 px-4">สูญเสียพลังงานในรูปความร้อน (P = I<sup>2</sup>R)</td>
+                            <td class="py-3.5 px-4 text-cyan-300 font-semibold">ไม่สูญเสียพลังงานเป็นความร้อนเลย</td>
+                        </tr>
+                        <tr class="hover:bg-navy-800/40 transition">
+                            <td class="py-3.5 px-4 font-sans font-medium text-white">พฤติกรรมต่อสนามแม่เหล็ก</td>
+                            <td class="py-3.5 px-4">ยอมให้เส้นแรงแม่เหล็กทะลุผ่านได้ปกติ</td>
+                            <td class="py-3.5 px-4 text-cyan-300 font-semibold">ผลักสนามแม่เหล็กออกทั้งหมด (Meissner Effect)</td>
+                        </tr>
+                        <tr class="hover:bg-navy-800/40 transition">
+                            <td class="py-3.5 px-4 font-sans font-medium text-white">เงื่อนไขการทำงาน</td>
+                            <td class="py-3.5 px-4">สามารถทำงานที่อุณหภูมิห้องได้</td>
+                            <td class="py-3.5 px-4 text-cyan-300 font-semibold">ต้องหล่อเย็นด้วยไนโตรเจนเหลวหรือฮีเลียมเหลวเพื่อรักษาอุณหภูมิให้ต่ำกว่าอุณหภูมิวิกฤต</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== ทดลองจำลองแบบโต้ตอบ (MINI INTERACTIVE DEMO) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-400/25 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Mini Interactive Simulation</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">ทดลองลดอุณหภูมิเพื่อดูปรากฏการณ์ไมส์เนอร์</h2>
+                </div>
+                <span id="status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 self-start sm:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    สถานะปกติ (Normal State)
+                </span>
+            </div>
+
+            <!-- ตัวเลื่อนปรับอุณหภูมิ -->
+            <div class="bg-navy-950/70 rounded-2xl p-5 border border-slate-800 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <label for="temp-slider" class="font-medium text-slate-300">
+                        ปรับอุณหภูมิของสาร YBCO (อุณหภูมิวิกฤต T<sub>c</sub> = 92 K):
+                    </label>
+                    <span id="temp-display" class="text-lg font-bold font-mono text-amber-400">300 K (27 °C)</span>
+                </div>
+                <input id="temp-slider" type="range" min="10" max="300" value="300" class="w-full accent-cyan-400 cursor-pointer">
+                <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+                    <span>10 K (เย็นจัด)</span>
+                    <span class="text-cyan-400 font-bold">▲ จุดวิกฤต Tc = 92 K</span>
+                    <span>300 K (อุณหภูมิห้อง)</span>
+                </div>
+            </div>
+
+            <!-- กล่องแสดงผลการจำลอง 2 ด้าน -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- จำลองการลอยตัวของแม่เหล็ก และเส้นแรงแม่เหล็กตามหลักฟิสิกส์ -->
+                <div class="bg-navy-950/80 rounded-2xl p-5 border border-slate-800 flex flex-col items-center justify-between min-h-[290px] space-y-2">
+                    <span class="text-xs text-slate-400 self-start">จำลองการเบี่ยงเบนเส้นแรงแม่เหล็ก (N → S) รอบตัวนำยวดยิ่ง</span>
+                    <canvas id="meissnerCanvas" class="w-full h-56 rounded-xl bg-navy-900/70"></canvas>
+                    <p id="levitation-caption" class="text-xs text-slate-400 text-center">
+                        ที่อุณหภูมิสูงกว่า 92 K เส้นแรงแม่เหล็กจากขั้ว N ไป S ทะลุผ่านแผ่นตัวนำได้ตามปกติ
+                    </p>
+                </div>
+
+                <!-- ค่าตัวแปรทางฟิสิกส์ -->
+                <div class="bg-navy-950/80 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between space-y-4">
+                    <span class="text-xs text-slate-400">ค่าพารามิเตอร์ทางไฟฟ้าและแม่เหล็ก</span>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 rounded-xl bg-navy-900 border border-slate-800">
+                            <span class="text-sm text-slate-300">ความต้านทานไฟฟ้า (R)</span>
+                            <span id="res-val" class="font-mono font-bold text-amber-400">12.48 Ω</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-xl bg-navy-900 border border-slate-800">
+                            <span class="text-sm text-slate-300">สนามแม่เหล็กภายใน (B)</span>
+                            <span id="mag-val" class="font-mono font-bold text-amber-400">ทะลุผ่านได้ (B &gt; 0)</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-xl bg-navy-900 border border-slate-800">
+                            <span class="text-sm text-slate-300">สภาพแม่เหล็ก</span>
+                            <span id="elec-val" class="font-mono font-bold text-amber-400">พาราแมกเนติก / ปกติ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== หัวข้อการเรียนรู้เพิ่มเติม (DYNAMIC LABS) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-400/20 space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-cyan-400"></span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">หัวข้อและสื่อการเรียนรู้เพิ่มเติม</h2>
+                </div>
+                <span class="text-xs text-slate-400 font-mono">อัปเดตผ่านตัวแปร const labs</span>
+            </div>
+            <div id="labs-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- รายการหัวข้อจะถูกสร้างอัตโนมัติจาก const labs -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // ==================== 1. รายการหัวข้อเพิ่มเติม (เพิ่ม/แก้ไขหัวข้อได้ที่นี่) ====================
+        const labs = [
+            { title: "📚 บทความความรู้-1", url: "pk-m-2.html" },
+           { title: "📚 บทความความรู้-2", url: "pk-m-2.html" }
+        ];
+
+        function renderLabs() {
+            const container = document.getElementById('labs-container');
+            if (!container) return;
+            container.innerHTML = labs.map(item => `
+                <a href="${item.url}" class="group flex items-center justify-between p-4 rounded-2xl bg-navy-950/75 border border-slate-800 hover:border-cyan-400/60 hover:bg-navy-900 transition">
+                    <span class="font-sans font-semibold text-white group-hover:text-cyan-300 transition text-sm sm:text-base">
+                        ${item.title}
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-400 transition"></i>
+                </a>
+            `).join('');
+        }
+
+        // ==================== 2. ระบบจำลองปรากฏการณ์ไมส์เนอร์ ====================
+        const slider = document.getElementById('temp-slider');
+        const tempDisplay = document.getElementById('temp-display');
+        const statusBadge = document.getElementById('status-badge');
+        const levCaption = document.getElementById('levitation-caption');
+        const resVal = document.getElementById('res-val');
+        const magVal = document.getElementById('mag-val');
+        const elecVal = document.getElementById('elec-val');
+        const canvas = document.getElementById('meissnerCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentLift = 0;
+
+        function updateSimulation() {
+            const T = parseInt(slider.value, 10);
+            const celsius = T - 273;
+            tempDisplay.textContent = `${T} K (${celsius} °C)`;
+
+            if (T <= 92) {
+                tempDisplay.className = 'text-lg font-bold font-mono text-cyan-400';
+                statusBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 self-start sm:self-auto';
+                statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> สถานะตัวนำยวดยิ่ง (Superconducting State)';
+
+                levCaption.textContent = 'ต่ำกว่าจุดวิกฤต (T < Tc)! ผิวตัวนำยวดยิ่งต้านเส้นแรงแม่เหล็กให้โค้งเบี่ยงออกด้านข้าง (B = 0) เกิดแรงยกแม่เหล็กลอยตัว';
+                levCaption.className = 'text-xs text-cyan-300 text-center font-medium';
+
+                resVal.textContent = '0.0000 Ω (เป็นศูนย์)';
+                resVal.className = 'font-mono font-bold text-cyan-400';
+                magVal.textContent = 'B = 0 (ผลักออกทั้งหมด)';
+                magVal.className = 'font-mono font-bold text-cyan-400';
+                elecVal.textContent = 'ไดอะแมกเนติกสมบูรณ์';
+                elecVal.className = 'font-mono font-bold text-cyan-400';
+            } else {
+                tempDisplay.className = 'text-lg font-bold font-mono text-amber-400';
+                statusBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 self-start sm:self-auto';
+                statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> สถานะปกติ (Normal State)';
+
+                levCaption.textContent = 'ที่อุณหภูมิสูงกว่า 92 K เส้นแรงแม่เหล็กจากขั้ว N ไป S ทะลุผ่านแผ่นตัวนำได้ตามปกติ';
+                levCaption.className = 'text-xs text-slate-400 text-center';
+
+                const resistance = ((T - 92) * 0.06).toFixed(2);
+                resVal.textContent = `${resistance} Ω`;
+                resVal.className = 'font-mono font-bold text-amber-400';
+                magVal.textContent = 'ทะลุผ่านได้ (B > 0)';
+                magVal.className = 'font-mono font-bold text-amber-400';
+                elecVal.textContent = 'พาราแมกเนติก / ปกติ';
+                elecVal.className = 'font-mono font-bold text-amber-400';
+            }
+        }
+
+        // วาดหัวลูกศรตามจุดและมุม
+        function drawArrowHead(ctx, x, y, angle, size, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(size, 0);
+            ctx.lineTo(-size * 0.78, -size * 0.62);
+            ctx.lineTo(-size * 0.78, size * 0.62);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // วาดเส้นโค้ง Smooth Catmull-Rom ผ่านจุดควบคุม และวางหัวลูกศรที่ตำแหน่งกำหนด
+        function drawSmoothStreamline(ctx, pts, color, lineWidth, arrowIndices) {
+            if (pts.length < 2) return;
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = lineWidth;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 0; i < pts.length - 1; i++) {
+                const p0 = pts[i === 0 ? i : i - 1];
+                const p1 = pts[i];
+                const p2 = pts[i + 1];
+                const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+
+                const cp1x = p1.x + (p2.x - p0.x) / 6;
+                const cp1y = p1.y + (p2.y - p0.y) / 6;
+                const cp2x = p2.x - (p3.x - p1.x) / 6;
+                const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+                ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+            }
+            ctx.stroke();
+
+            // วางหัวลูกศรตามจุดที่ระบุ
+            arrowIndices.forEach(idx => {
+                if (idx > 0 && idx < pts.length - 1) {
+                    const prev = pts[idx - 1];
+                    const next = pts[idx + 1];
+                    const angle = Math.atan2(next.y - prev.y, next.x - prev.x);
+                    drawArrowHead(ctx, pts[idx].x, pts[idx].y, angle, 4.8, color);
+                }
+            });
+            ctx.restore();
+        }
+
+        function drawMeissnerCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const W = rect.width;
+            const H = rect.height;
+            const T = parseInt(slider.value, 10);
+            const isSuper = T <= 92;
+
+            const targetLift = isSuper ? 34 + (92 - T) * 0.14 : 2;
+            currentLift += (targetLift - currentLift) * 0.12;
+
+            ctx.clearRect(0, 0, W, H);
+
+            const cx = W / 2;
+            const discW = 148;
+            const discH = 26;
+            const discY = H - 38;
+            const discTop = discY;
+            const discBot = discY + discH;
+            const discLeft = cx - discW / 2;
+            const discRight = cx + discW / 2;
+
+            const magW = 90;
+            const magH = 25;
+            const hoverOsc = isSuper ? Math.sin(Date.now() * 0.006) * 1.8 : 0;
+            const magY = discTop - magH - currentLift + hoverOsc;
+            const magBot = magY + magH;
+            const magMidY = magY + magH / 2;
+            const magLeft = cx - magW / 2;
+            const magRight = cx + magW / 2;
+
+            const lineColor = isSuper ? 'rgba(56, 189, 248, 0.92)' : 'rgba(251, 191, 36, 0.82)';
+
+            // =========================================================================
+            // 1. เส้นแรงแม่เหล็กด้านบน (พุ่งจากขั้ว N ด้านซ้าย โค้งเข้าขั้ว S ด้านขวา)
+            // =========================================================================
+            const topInner = [
+                { x: magLeft + 10, y: magY },
+                { x: magLeft - 4, y: magY - 14 },
+                { x: cx, y: magY - 21 },
+                { x: magRight + 4, y: magY - 14 },
+                { x: magRight - 10, y: magY }
+            ];
+            drawSmoothStreamline(ctx, topInner, lineColor, 1.5, [2]);
+
+            const topOuter = [
+                { x: magLeft + 2, y: magY + 4 },
+                { x: magLeft - 18, y: magY - 22 },
+                { x: cx, y: magY - 36 },
+                { x: magRight + 18, y: magY - 22 },
+                { x: magRight - 2, y: magY + 4 }
+            ];
+            drawSmoothStreamline(ctx, topOuter, lineColor, 1.5, [2]);
+
+            // =========================================================================
+            // 2. เส้นแรงแม่เหล็กด้านล่างของแม่เหล็ก (N -> S)
+            //    ตามหลักฟิสิกส์ของปรากฏการณ์ไมส์เนอร์ (Meissner Effect):
+            //    - ตัวนำยวดยิ่ง (B = 0) ทำตัวเหมือน "แม่เหล็กภาพสะท้อน" ที่ผลักเส้นแรงแม่เหล็ก
+            //    - เส้นแรงแม่เหล็กวงในที่อยู่เหนือแผ่น YBCO จะถูกบีบอัดและสะท้อนโค้งขนานไปเหนือผิวบนของ YBCO
+            //      โดยไม่ทะลุเข้าไปในเนื้อสาร แล้วโค้งกลับขึ้นเข้าสู่ขั้ว S
+            //    - เส้นแรงแม่เหล็กวงนอกที่แผ่ออกด้านข้าง จะถูกผลักให้ไหลเลียบอ้อมขอบซ้าย/ขวาของแผ่น YBCO
+            //      คล้ายการไหลของของไหลอ้อมวัตถุ (เหมือนภาพอ้างอิงที่สนามถูกผลักเบี่ยงออกรอบวัตถุ)
+            // =========================================================================
+            if (isSuper) {
+                // วงที่ 1 (วงในสุด): พุ่งออกจากใต้ขั้ว N -> ถูกผิวบนของ YBCO ผลักให้วิ่งขนานเหนือผิวบน -> โค้งเข้าใต้ขั้ว S
+                const gap1 = Math.max(5, (discTop - magBot) * 0.28);
+                const stream1 = [
+                    { x: magLeft + 18, y: magBot },
+                    { x: magLeft + 14, y: discTop - gap1 * 1.4 },
+                    { x: cx, y: discTop - gap1 },
+                    { x: magRight - 14, y: discTop - gap1 * 1.4 },
+                    { x: magRight - 18, y: magBot }
+                ];
+                drawSmoothStreamline(ctx, stream1, lineColor, 1.55, [2]);
+
+                // วงที่ 2 (วงกลาง): พุ่งออกจากใต้ขั้ว N -> แผ่ออกเลียบใกล้ผิวบนของ YBCO -> วกกลับขึ้นเข้าขั้ว S
+                const gap2 = Math.max(2.5, (discTop - magBot) * 0.12);
+                const stream2 = [
+                    { x: magLeft + 8, y: magBot },
+                    { x: discLeft + 14, y: discTop - gap2 * 1.6 },
+                    { x: cx, y: discTop - gap2 },
+                    { x: discRight - 14, y: discTop - gap2 * 1.6 },
+                    { x: magRight - 8, y: magBot }
+                ];
+                drawSmoothStreamline(ctx, stream2, lineColor, 1.55, [2]);
+
+                // วงที่ 3 (วงอ้อมขอบตัวนำยวดยิ่ง): แผ่ออกด้านข้าง -> วิ่งเบี่ยงอ้อมขอบซ้ายและขอบขวาของแผ่น YBCO อย่างนุ่มนวล
+                // (ไม่ตัดผ่านแผ่น YBCO และไม่ขดเป็นวงกลมซ้อนทับกัน)
+                const stream3 = [
+                    { x: magLeft, y: magBot - 5 },
+                    { x: discLeft - 10, y: discTop - 4 },
+                    { x: discLeft - 15, y: (discTop + discBot) / 2 },
+                    { x: discLeft - 8, y: discBot + 9 },
+                    { x: cx, y: discBot + 15 },
+                    { x: discRight + 8, y: discBot + 9 },
+                    { x: discRight + 15, y: (discTop + discBot) / 2 },
+                    { x: discRight + 10, y: discTop - 4 },
+                    { x: magRight, y: magBot - 5 }
+                ];
+                drawSmoothStreamline(ctx, stream3, lineColor, 1.55, [2, 4, 6]);
+
+                // วงที่ 4 (วงอ้อมชั้นนอก): วิ่งโค้งอ้อมรอบนอกตัวนำยวดยิ่งขนานกับวงที่ 3
+                const stream4 = [
+                    { x: magLeft, y: magMidY + 2 },
+                    { x: discLeft - 22, y: discTop - 8 },
+                    { x: discLeft - 28, y: (discTop + discBot) / 2 },
+                    { x: discLeft - 18, y: discBot + 16 },
+                    { x: cx, y: discBot + 24 },
+                    { x: discRight + 18, y: discBot + 16 },
+                    { x: discRight + 28, y: (discTop + discBot) / 2 },
+                    { x: discRight + 22, y: discTop - 8 },
+                    { x: magRight, y: magMidY + 2 }
+                ];
+                drawSmoothStreamline(ctx, stream4, lineColor, 1.45, [4]);
+
+            } else {
+                // สถานะปกติ (T > Tc): เส้นแรงแม่เหล็กจากขั้ว N ไป S พุ่งทะลุผ่านเนื้อสาร YBCO (B > 0) ได้โดยตรง
+                const normal1 = [
+                    { x: magLeft + 16, y: magBot },
+                    { x: magLeft + 10, y: discTop + 8 },
+                    { x: cx, y: discBot + 4 },
+                    { x: magRight - 10, y: discTop + 8 },
+                    { x: magRight - 16, y: magBot }
+                ];
+                drawSmoothStreamline(ctx, normal1, lineColor, 1.5, [2]);
+
+                const normal2 = [
+                    { x: magLeft + 6, y: magBot },
+                    { x: magLeft - 4, y: discBot - 2 },
+                    { x: cx, y: discBot + 14 },
+                    { x: magRight + 4, y: discBot - 2 },
+                    { x: magRight - 6, y: magBot }
+                ];
+                drawSmoothStreamline(ctx, normal2, lineColor, 1.5, [2]);
+
+                const normal3 = [
+                    { x: magLeft, y: magBot - 5 },
+                    { x: magLeft - 18, y: discBot + 4 },
+                    { x: cx, y: discBot + 24 },
+                    { x: magRight + 18, y: discBot + 4 },
+                    { x: magRight, y: magBot - 5 }
+                ];
+                drawSmoothStreamline(ctx, normal3, lineColor, 1.45, [2]);
+            }
+
+            // =========================================================================
+            // 3. วาดแผ่นสารตัวนำ YBCO
+            // =========================================================================
+            ctx.fillStyle = isSuper ? 'rgba(12, 74, 110, 0.94)' : 'rgba(51, 65, 85, 0.72)';
+            ctx.strokeStyle = isSuper ? '#38bdf8' : '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(discLeft, discY, discW, discH, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = isSuper ? '#bae6fd' : '#e2e8f0';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(isSuper ? 'YBCO (B = 0)' : 'YBCO (B > 0)', cx, discY + discH / 2);
+
+            // =========================================================================
+            // 4. วาดแท่งแม่เหล็กถาวร (ขั้ว N สีแดงซ้าย / ขั้ว S สีฟ้าขวา)
+            // =========================================================================
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath();
+            ctx.roundRect(magLeft, magY, magW / 2, magH, [6, 0, 0, 6]);
+            ctx.fill();
+
+            ctx.fillStyle = '#0ea5e9';
+            ctx.beginPath();
+            ctx.roundRect(cx, magY, magW / 2, magH, [0, 6, 6, 0]);
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.roundRect(magLeft, magY, magW, magH, 6);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px Prompt, sans-serif';
+            ctx.fillText('N', cx - magW / 4, magMidY);
+            ctx.fillText('S', cx + magW / 4, magMidY);
+
+            requestAnimationFrame(drawMeissnerCanvas);
+        }
+
+        slider.addEventListener('input', updateSimulation);
+        window.addEventListener('load', () => {
+            renderLabs();
+            updateSimulation();
+            drawMeissnerCanvas();
+        });
+    </script>
+</body>
+</html>

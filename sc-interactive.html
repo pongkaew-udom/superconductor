@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อการเรียนรู้เชิงโต้ตอบและคำศัพท์ (Interactive &amp; Glossary) - ตัวนำยวดยิ่ง (Superconductor)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- MathJax for equations -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060a14',
+                            900: '#0b1120',
+                            800: '#131c31',
+                            700: '#1e293b',
+                        },
+                        cyan: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        },
+                        violet: {
+                            400: '#818cf8',
+                            500: '#6366f1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .bg-science-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.05) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(19, 28, 49, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-science-grid min-h-screen antialiased selection:bg-amber-400 selection:text-navy-950">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 fade-in">
+
+        <!-- ==================== ส่วนหัวเรื่อง (HERO SECTION) ==================== -->
+        <header class="glass-card rounded-3xl p-7 sm:p-10 border-l-4 border-l-amber-400 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-400 text-xs font-semibold mb-4">
+                <i class="fa-solid fa-flask-vial"></i>
+                <span>หัวข้อที่ 05 • สื่อการเรียนรู้เชิงโต้ตอบและคำศัพท์</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug mb-3">
+                สื่อการเรียนรู้เชิงโต้ตอบ คลังคำศัพท์ และ FAQ <span class="text-amber-400">(Interactive &amp; Glossary)</span>
+            </h1>
+            <p class="text-slate-300 font-body text-base sm:text-lg leading-relaxed">
+                ทดลองปรับอุณหภูมิและสนามแม่เหล็กในห้องปฏิบัติการจำลองแบบครบวงจร พร้อมค้นหาความหมายของคำศัพท์เฉพาะทางด้านตัวนำยวดยิ่ง และคลายข้อสงสัยยอดฮิตผ่านคำถามที่พบบ่อย
+            </p>
+        </header>
+
+        <!-- ==================== 1. ห้องทดลองจำลองแบบครบวงจร (FULL INTERACTIVE LAB) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-400/25 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">All-in-One Superconductor Lab</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">ห้องทดลองจำลอง: เลือกวัสดุและควบคุมอุณหภูมิวิกฤต</h2>
+                </div>
+                <span id="lab-state-pill" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                    สถานะตัวนำยวดยิ่ง (Superconducting)
+                </span>
+            </div>
+
+            <!-- แผงควบคุมตัวแปร -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-navy-950/80 p-5 rounded-2xl border border-slate-800">
+                <!-- เลือกชนิดสารตัวนำยวดยิ่ง -->
+                <div class="space-y-2">
+                    <label for="material-select" class="block text-xs font-medium text-slate-400">1. เลือกวัสดุตัวนำยวดยิ่ง:</label>
+                    <select id="material-select" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                        <option value="4.2|0.04|Mercury (Hg) - Type I">ปรอทบริสุทธิ์ (Hg) • Tc = 4.2 K</option>
+                        <option value="9.2|15|Niobium-Titanium (NbTi) - Type II">ไนโอเบียม-ไทเทเนียม (NbTi) • Tc = 9.2 K</option>
+                        <option value="92|100|YBCO Ceramic - High-Tc Type II" selected>เซรามิก YBCO • Tc = 92 K</option>
+                    </select>
+                </div>
+
+                <!-- สไลเดอร์อุณหภูมิ -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs">
+                        <label for="lab-temp" class="text-slate-400">2. อุณหภูมิ (T):</label>
+                        <span id="lab-temp-val" class="font-mono font-bold text-cyan-400">77 K (ไนโตรเจนเหลว)</span>
+                    </div>
+                    <input id="lab-temp" type="range" min="1" max="300" value="77" class="w-full accent-cyan-400 cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                        <span>1 K</span>
+                        <span id="tc-marker" class="text-amber-400">Tc = 92 K</span>
+                        <span>300 K</span>
+                    </div>
+                </div>
+
+                <!-- สไลเดอร์สนามแม่เหล็กภายนอก -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs">
+                        <label for="lab-field" class="text-slate-400">3. สนามแม่เหล็กภายนอก (B):</label>
+                        <span id="lab-field-val" class="font-mono font-bold text-violet-400">2 T</span>
+                    </div>
+                    <input id="lab-field" type="range" min="0" max="120" value="2" class="w-full accent-violet-400 cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                        <span>0 T</span>
+                        <span id="hc-marker" class="text-violet-400">Hc = 100 T</span>
+                        <span>120 T</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- กราฟและภาพจำลองบน Canvas -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- กราฟ R vs T -->
+                <div class="bg-navy-950/85 rounded-2xl p-4 border border-slate-800 space-y-2">
+                    <span class="text-xs text-slate-400 font-medium">กราฟความต้านทานไฟฟ้าเทียบกับอุณหภูมิ (R - T Curve)</span>
+                    <canvas id="rtCanvas" class="w-full h-56 rounded-xl bg-navy-900/70"></canvas>
+                </div>
+
+                <!-- ภาพจำลองเส้นแรงแม่เหล็ก (Meissner vs Penetration) -->
+                <div class="bg-navy-950/85 rounded-2xl p-4 border border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-400 font-medium">พฤติกรรมของเส้นแรงแม่เหล็กผ่านก้อนสารตัวนำ</span>
+                        <span id="flux-caption" class="text-[11px] font-medium text-cyan-400">Meissner Effect (T &lt; Tc)</span>
+                    </div>
+                    <canvas id="fluxCanvas" class="w-full h-56 rounded-xl bg-navy-900/70"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. คลังคำศัพท์เฉพาะทาง (SEARCHABLE GLOSSARY) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-cyan-400"></span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">คลังคำศัพท์ตัวนำยวดยิ่ง (Glossary)</h2>
+                        <p class="text-xs text-slate-400">พิมพ์คำศัพท์ภาษาไทยหรือภาษาอังกฤษเพื่อค้นหาได้ทันที</p>
+                    </div>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input id="glossary-search" type="text" placeholder="ค้นหาคำศัพท์ เช่น Cooper, Flux..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+            </div>
+
+            <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- JavaScript จะสร้างการ์ดคำศัพท์ลงในนี้ -->
+            </div>
+        </section>
+
+        <!-- ==================== 3. คำถามที่พบบ่อย (FAQ ACCORDION) ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-violet-400"></span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">คำถามที่พบบ่อย (FAQ)</h2>
+            </div>
+
+            <div id="faq-list" class="space-y-3">
+                <!-- JavaScript จะสร้างรายการ FAQ แบบคลิกเปิด-ปิดลงในนี้ -->
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. ข้อมูลคลังคำศัพท์ (GLOSSARY DATA)
+        // =========================================================================
+        const glossaryTerms = [
+            {
+                term: "Critical Temperature (Tc)",
+                thai: "อุณหภูมิวิกฤต",
+                desc: "อุณหภูมิเฉพาะจุดที่วัสดุเปลี่ยนสถานะจากตัวนำไฟฟ้าปกติไปเป็นตัวนำยวดยิ่งที่มีความต้านทานไฟฟ้าเป็นศูนย์อย่างทันทีทันใด"
+            },
+            {
+                term: "Meissner Effect",
+                thai: "ปรากฏการณ์ไมส์เนอร์",
+                desc: "ปรากฏการณ์ที่ตัวนำยวดยิ่งผลักเส้นแรงแม่เหล็กออกจากภายในเนื้อวัสดุ ทำให้สนามแม่เหล็กภายในเป็นศูนย์ (B = 0) และเกิดการลอยตัวเหนือแม่เหล็ก"
+            },
+            {
+                term: "Cooper Pair",
+                thai: "คู่คูเปอร์",
+                desc: "อิเล็กตรอน 2 ตัวที่จับคู่กันทางควอนตัมผ่านการสั่นของโครงผลึก (Phonon) ทำให้คู่อิเล็คตรอนสามารถเคลื่อนที่ได้โดยไม่ชนสิ่งกีดขวางและไม่เกิดความต้านทาน"
+            },
+            {
+                term: "Cryogenics",
+                thai: "ไครโอเจนิกส์ (วิทยาการความเย็นจัด)",
+                desc: "สาขาวิชาที่ศึกษาการผลิตและพฤติกรรมของวัสดุที่อุณหภูมิต่ำมาก เช่น การใช้ไนโตรเจนเหลว (77K) หรือฮีเลียมเหลว (4.2K) เพื่อหล่อเย็นตัวนำยวดยิ่ง"
+            },
+            {
+                term: "Flux Pinning (Quantum Locking)",
+                thai: "การตรึงฟลักซ์แม่เหล็ก",
+                desc: "ปรากฏการณ์ในตัวนำยวดยิ่ง Type II ที่เส้นแรงแม่เหล็กบางส่วนถูกตรึงไว้ตามจุดบกพร่องระดับจุลภาคของวัสดุ ทำให้วัตถุลอยค้างนิ่งอยู่ในตำแหน่งเดิมกลางอากาศได้"
+            },
+            {
+                term: "Josephson Junction",
+                thai: "รอยต่อโจเซฟสัน",
+                desc: "โครงสร้างที่นำฉนวนบางเฉียบระดับนาโนเมตรมาคั่นกลางระหว่างตัวนำยวดยิ่ง 2 ชิ้น ยอมให้คู่คูเปอร์ทะลุผ่านเชิงควอนตัม (Quantum Tunneling) ได้  นำมาสร้างชิปควอนตัมและเครื่องวัดสนามแม่เหล็ก SQUID"
+            }
+        ];
+
+        function renderGlossary(filterText = "") {
+            const grid = document.getElementById('glossary-grid');
+            const q = filterText.trim().toLowerCase();
+            grid.innerHTML = "";
+
+            const filtered = glossaryTerms.filter(item =>
+                item.term.toLowerCase().includes(q) ||
+                item.thai.toLowerCase().includes(q) ||
+                item.desc.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p class="text-sm text-slate-400 col-span-2 text-center py-6">ไม่พบคำศัพท์ที่ตรงกับ "${filterText}"</p>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-navy-950/75 rounded-2xl p-5 border border-slate-800 hover:border-cyan-400/40 transition';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                        <h3 class="font-bold text-cyan-400 text-base">${item.term}</h3>
+                        <span class="text-xs font-medium text-slate-300 bg-navy-900 px-2.5 py-0.5 rounded-md border border-slate-800">${item.thai}</span>
+                    </div>
+                    <p class="text-slate-300 font-body text-sm leading-relaxed">${item.desc}</p>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([grid]);
+            }
+        }
+
+        document.getElementById('glossary-search').addEventListener('input', (e) => {
+            renderGlossary(e.target.value);
+        });
+
+        // =========================================================================
+        // 2. ข้อมูลคำถามที่พบบ่อย (FAQ DATA)
+        // =========================================================================
+        const faqItems = [
+            {
+                q: "ทำไมเรายังไม่ใช้สายไฟตัวนำยวดยิ่งตามบ้านเรือนทั่วไป?",
+                a: "เพราะตัวนำยวดยิ่งที่ใช้งานได้จริงในปัจจุบันยังต้องการระบบหล่อเย็นตลอดเวลา (เช่น ไนโตรเจนเหลวที่ -196C) ซึ่งมีค่าใช้จ่ายและอุปกรณ์ดูแลรักษาสูง จึงคุ้มค่าเฉพาะกับระบบขนาดใหญ่ เช่น โรงไฟฟ้า โรงพยาบาล (เครื่อง MRI) หรือรถไฟความเร็วสูง หากนักวิทยาศาสตร์ค้นพบตัวนำยวดยิ่งที่ทำงานได้ในอุณหภูมิห้องและความดันบรรยากาศปกติได้เมื่อไร สายไฟตามบ้านจึงจะเปลี่ยนไปใช้อย่างแพร่หลาย"
+            },
+            {
+                q: "ตัวนำยวดยิ่ง (Superconductor) ต่างจากสารกึ่งตัวนำ (Semiconductor) อย่างไร?",
+                a: "สารกึ่งตัวนำ (เช่น ซิลิคอนในชิปคอมพิวเตอร์) คือวัสดุที่สามารถควบคุมให้ 'นำไฟฟ้า' หรือ 'ไม่นำไฟฟ้า' ได้ตามแรงดันไฟฟ้าที่ป้อนเข้าไป  ส่วนตัวนำยวดยิ่งคือวัสดุที่เมื่อลดอุณหภูมิต่ำกว่าจุดวิกฤตแล้วจะยอมให้กระแสไฟฟ้าไหลผ่านได้ 100% โดยไม่มีความต้านทานหลงเหลืออยู่เลย"
+            },
+            {
+                q: "ช่องว่างพลังงานของตัวนำยวดยิ่ง ต่างจากสารกึ่งตัวนำ อย่างไร?",
+                a: "ช่องว่างพลังงานของตัวนำยวดยิ่งแยกสถานะนำยวดยิ่งออกจากสถานะปกติ ส่วนของสารกึ่งตัวนำแยกแถบวาเลนซ์ออกจากแถบนำ"
+            },
+            {
+                q: "กระแสไฟฟ้าในวงแหวนตัวนำยวดยิ่งสามารถไหลวนได้นานแค่ไหน?",
+                a: "ในทางทฤษฎีสามารถไหลวนได้ตลอดกาลโดยไม่ลดลงเลย ในการทดลองจริงนักฟิสิกส์เคยป้อนกระแสไฟฟ้าเข้าสู่วงแหวนตัวนำยวดยิ่งและวัดค่าต่อเนื่องนานหลายปีโดยไม่พบการลดลงของกระแสไฟฟ้า"
+            },
+            {
+                q: "ทำไมแม่เหล็กถึงลอยนิ่งอยู่เหนือตัวนำยวดยิ่งได้โดยไม่พลิกคว่ำเหมือนแม่เหล็กทั่วไป?",
+                a: "ถ้าเอาแม่เหล็กถาวรสองแท่งมาหันขั้วเดียวกันเข้าหากัน แม่เหล็กด้านบนจะพลิกกลับด้านหรือไถลตกทันที แต่ในตัวนำยวดยิ่ง Type II จะเกิดปรากฏการณ์ Flux Pinning ที่เส้นแรงแม่เหล็กบางส่วนถูกตรึงล็อกไว้กับเนื้อวัสดุ ทำหน้าที่เหมือนหมุดที่มองไม่เห็นคอยยึดให้แม่เหล็กลอยนิ่งอยู่กับที่แม้จะเอียงหรือคว่ำลงก็ตาม"
+            }
+        ];
+
+        function renderFAQ() {
+            const list = document.getElementById('faq-list');
+            list.innerHTML = "";
+            faqItems.forEach((item, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'bg-navy-950/75 rounded-2xl border border-slate-800 overflow-hidden';
+                wrapper.innerHTML = `
+                    <button onclick="toggleFaq(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-navy-900/60 transition">
+                        <span class="font-semibold text-white text-sm sm:text-base">${item.q}</span>
+                        <i id="faq-icon-${idx}" class="fa-solid fa-chevron-down text-violet-400 text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-body-${idx}" class="hidden px-5 pb-4 pt-1 text-slate-300 font-body text-sm sm:text-base leading-relaxed border-t border-slate-800/70">
+                        ${item.a}
+                    </div>
+                `;
+                list.appendChild(wrapper);
+            });
+        }
+
+        function toggleFaq(index) {
+            const body = document.getElementById(`faq-body-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                body.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // =========================================================================
+        // 3. ระบบจำลองห้องปฏิบัติการ (INTERACTIVE LAB SIMULATOR)
+        // =========================================================================
+        const matSelect = document.getElementById('material-select');
+        const tempSlider = document.getElementById('lab-temp');
+        const fieldSlider = document.getElementById('lab-field');
+        const tempValEl = document.getElementById('lab-temp-val');
+        const fieldValEl = document.getElementById('lab-field-val');
+        const tcMarkerEl = document.getElementById('tc-marker');
+        const hcMarkerEl = document.getElementById('hc-marker');
+        const statePill = document.getElementById('lab-state-pill');
+        const fluxCaption = document.getElementById('flux-caption');
+
+        const rtCanvas = document.getElementById('rtCanvas');
+        const rtCtx = rtCanvas.getContext('2d');
+        const fluxCanvas = document.getElementById('fluxCanvas');
+        const fluxCtx = fluxCanvas.getContext('2d');
+
+        function getLabParams() {
+            const [tcStr, hcStr, name] = matSelect.value.split('|');
+            const Tc = parseFloat(tcStr);
+            const Hc = parseFloat(hcStr);
+            const T = parseFloat(tempSlider.value);
+            const B = parseFloat(fieldSlider.value);
+
+            // ขอบเขตวิกฤตที่ลดลงเมื่อสนามแม่เหล็กเพิ่มขึ้น
+            const effectiveTc = B >= Hc ? 0 : Tc * Math.sqrt(Math.max(0, 1 - B / Hc));
+            const isSuper = T < effectiveTc && B < Hc;
+            return { Tc, Hc, name, T, B, effectiveTc, isSuper };
+        }
+
+        function updateLabUI() {
+            const { Tc, Hc, T, B, isSuper } = getLabParams();
+
+            let tempNote = "";
+            if (T === 77) tempNote = " (ไนโตรเจนเหลว)";
+            else if (T <= 4) tempNote = " (ฮีเลียมเหลว)";
+            else if (T >= 295) tempNote = " (อุณหภูมิห้อง)";
+
+            tempValEl.textContent = `${T} K${tempNote}`;
+            fieldValEl.textContent = `${B} T`;
+            tcMarkerEl.textContent = `Tc = ${Tc} K`;
+            hcMarkerEl.textContent = `Hc = ${Hc} T`;
+
+            if (isSuper) {
+                statePill.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40';
+                statePill.textContent = 'สถานะตัวนำยวดยิ่ง (Superconducting: R = 0 Ω)';
+                fluxCaption.className = 'text-[11px] font-medium text-cyan-400';
+                fluxCaption.textContent = 'Meissner Effect (T < Tc : ผลักเส้นแรงแม่เหล็กออก)';
+            } else {
+                statePill.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+                statePill.textContent = B >= Hc ? 'เกินสนามแม่เหล็กวิกฤต (Normal State)' : 'สถานะตัวนำปกติ (Normal State: R > 0)';
+                fluxCaption.className = 'text-[11px] font-medium text-amber-400';
+                fluxCaption.textContent = 'Normal State (T > Tc : เส้นแรงแม่เหล็กทะลุผ่านได้)';
+            }
+
+            drawRTGraph();
+            drawFluxLines();
+        }
+
+        function drawRTGraph() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = rtCanvas.getBoundingClientRect();
+            rtCanvas.width = rect.width * dpr;
+            rtCanvas.height = rect.height * dpr;
+            rtCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const W = rect.width;
+            const H = rect.height;
+            const pad = { top: 20, right: 20, bottom: 32, left: 42 };
+            const cw = W - pad.left - pad.right;
+            const ch = H - pad.top - pad.bottom;
+
+            rtCtx.clearRect(0, 0, W, H);
+
+            // แกน X และ Y
+            rtCtx.strokeStyle = '#334155';
+            rtCtx.lineWidth = 1.5;
+            rtCtx.beginPath();
+            rtCtx.moveTo(pad.left, pad.top);
+            rtCtx.lineTo(pad.left, pad.top + ch);
+            rtCtx.lineTo(pad.left + cw, pad.top + ch);
+            rtCtx.stroke();
+
+            rtCtx.fillStyle = '#94a3b8';
+            rtCtx.font = '10px Prompt, sans-serif';
+            rtCtx.textAlign = 'center';
+            rtCtx.fillText('อุณหภูมิ T (0 K – 300 K)', pad.left + cw / 2, H - 8);
+            rtCtx.save();
+            rtCtx.translate(14, pad.top + ch / 2);
+            rtCtx.rotate(-Math.PI / 2);
+            rtCtx.fillText('ความต้านทาน R', 0, 0);
+            rtCtx.restore();
+
+            const { T, effectiveTc, isSuper } = getLabParams();
+            const mapX = (temp) => pad.left + (temp / 300) * cw;
+            const getR = (temp) => (temp < effectiveTc ? 0 : 0.15 + (temp / 300) * 0.75);
+            const mapY = (r) => pad.top + ch - r * ch;
+
+            // วาดเส้นกราฟ R-T
+            rtCtx.strokeStyle = '#38bdf8';
+            rtCtx.lineWidth = 2.5;
+            rtCtx.beginPath();
+            for (let temp = 0; temp <= 300; temp += 2) {
+                const x = mapX(temp);
+                const y = mapY(getR(temp));
+                if (temp === 0) rtCtx.moveTo(x, y);
+                else rtCtx.lineTo(x, y);
+            }
+            rtCtx.stroke();
+
+            // วาดจุดตำแหน่งปัจจุบัน
+            const curX = mapX(T);
+            const curY = mapY(getR(T));
+            rtCtx.beginPath();
+            rtCtx.arc(curX, curY, 6, 0, Math.PI * 2);
+            rtCtx.fillStyle = isSuper ? '#38bdf8' : '#fbbf24';
+            rtCtx.fill();
+            rtCtx.strokeStyle = '#ffffff';
+            rtCtx.lineWidth = 2;
+            rtCtx.stroke();
+        }
+
+        // ฟังก์ชันวาดหัวลูกศรตามทิศทางของเส้นแรงแม่เหล็ก
+        function drawArrowHead(ctx, x, y, angle, size, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(size, 0);
+            ctx.lineTo(-size * 0.65, -size * 0.55);
+            ctx.lineTo(-size * 0.35, 0);
+            ctx.lineTo(-size * 0.65, size * 0.55);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawFluxLines() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = fluxCanvas.getBoundingClientRect();
+            fluxCanvas.width = rect.width * dpr;
+            fluxCanvas.height = rect.height * dpr;
+            fluxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const W = rect.width;
+            const H = rect.height;
+            fluxCtx.clearRect(0, 0, W, H);
+
+            const { B, isSuper } = getLabParams();
+            const cx = W / 2;
+            const cy = H / 2;
+            const R = Math.min(W, H) * 0.24; // รัศมีก้อนตัวนำยวดยิ่ง (ทรงกลม/ทรงกระบอกภาคตัดขวาง)
+
+            // ป้ายกำกับขั้วสนามแม่เหล็กภายนอก B (ซ้าย -> ขวา)
+            fluxCtx.fillStyle = '#64748b';
+            fluxCtx.font = '600 11px Prompt, sans-serif';
+            fluxCtx.textAlign = 'left';
+            fluxCtx.fillText('B ภายนอก', 14, 18);
+
+            // จำนวนเส้นแรงแม่เหล็กเป็นเลขคู่ที่สมมาตรบน-ล่างเสมอ (เช่น 4, 6, 8, 10 เส้น)
+            // เพื่อไม่ให้มีเส้นที่ y0 = cy พุ่งชนจุดศูนย์กลางพอดี (ซึ่งเป็นจุด Saddle Point ในฟิสิกส์)
+            const halfLines = B === 0 ? 0 : Math.min(5, Math.max(2, Math.round(B / 24) + 2));
+            const lineColor = isSuper ? '#38bdf8' : '#f59e0b';
+            const xStart = 20;
+            const xEnd = W - 20;
+
+            // ฟังก์ชันสมการศักย์/เส้นกระแสสนามแม่เหล็ก (Stream Function Psi)
+            // สำหรับทรงกระบอก/ทรงกลมตัวนำยวดยิ่งสมบูรณ์ (Perfect Diamagnet: chi = -1):
+            // ใน 2D Potential Flow รอบวงกลมรัศมี R:
+            // Psi(x, y) = B0 * y * (1 - R^2 / (x^2 + y^2)) = const = B0 * y0
+            // สามารถแก้สมการหา y ที่แต่ละตำแหน่ง dx = x - cx ได้อย่างแม่นยำและสมมาตรสมบูรณ์!
+            // จาก y - (R^2 * y)/(dx^2 + y^2) = y0
+            // => y^3 - y0*y^2 + (dx^2 - R^2)*y - y0*dx^2 = 0
+            function solveStreamlineY(dx, y0, radius) {
+                const rEff = radius * 1.06; // เผื่อระยะขอบผิวเล็กน้อยเพื่อความสวยงามคมชัด
+                const r2 = rEff * rEff;
+                const dx2 = dx * dx;
+                const sign = y0 >= 0 ? 1 : -1;
+                const target = Math.abs(y0);
+
+                // ใช้ Newton-Raphson แก้สมการหา y >= rEff (กรณี |dx| < rEff) หรือ y > target
+                let y = Math.sqrt(target * target + r2 * Math.exp(-dx2 / (2 * r2)));
+                if (dx2 < r2 && y < Math.sqrt(r2 - dx2) + 1.5) {
+                    y = Math.sqrt(r2 - dx2) + 2.0;
+                }
+
+                for (let iter = 0; iter < 12; iter++) {
+                    const denom = dx2 + y * y;
+                    const f = y * (1 - r2 / denom) - target;
+                    // อนุพันธ์ df/dy = 1 - r2 * (dx2 - y^2) / (dx2 + y^2)^2
+                    const df = 1 - (r2 * (dx2 - y * y)) / (denom * denom);
+                    if (Math.abs(df) < 1e-6) break;
+                    y -= f / df;
+                    if (dx2 < r2) {
+                        const minY = Math.sqrt(r2 - dx2) + 0.8;
+                        if (y < minY) y = minY;
+                    }
+                }
+                return sign * y;
+            }
+
+            if (halfLines > 0) {
+                const maxOffset = H * 0.41;
+                // สร้างชุดระยะห่าง y0 แบบสมมาตรสมบูรณ์ทั้งซีกบน (-y0) และซีกล่าง (+y0)
+                const offsets = [];
+                for (let k = 0; k < halfLines; k++) {
+                    const frac = (k + 0.55) / halfLines;
+                    const y0 = frac * maxOffset;
+                    offsets.push(-y0);
+                    offsets.push(y0);
+                }
+
+                fluxCtx.strokeStyle = lineColor;
+                fluxCtx.lineWidth = 1.75;
+                fluxCtx.lineCap = 'round';
+                fluxCtx.lineJoin = 'round';
+
+                offsets.forEach((y0) => {
+                    const points = [];
+                    const step = 2.5;
+                    for (let x = xStart; x <= xEnd; x += step) {
+                        const dx = x - cx;
+                        let y;
+                        if (isSuper) {
+                            // T < Tc: Meissner Effect — เส้นแรงแม่เหล็กโค้งอ้อมรอบก้อนตัวนำยวดยิ่งอย่างสมมาตรและนุ่มนวล
+                            y = cy + solveStreamlineY(dx, y0, R);
+                        } else {
+                            // T > Tc: Normal State — เส้นแรงแม่เหล็กพุ่งตรงทะลุผ่านก้อนตัวนำได้ตามปกติ
+                            y = cy + y0;
+                        }
+                        points.push({ x, y });
+                    }
+
+                    // วาดเส้นโค้งต่อเนื่อง
+                    fluxCtx.beginPath();
+                    points.forEach((pt, idx) => {
+                        if (idx === 0) fluxCtx.moveTo(pt.x, pt.y);
+                        else fluxCtx.lineTo(pt.x, pt.y);
+                    });
+                    fluxCtx.stroke();
+
+                    // วาดหัวลูกศรบอกทิศทางสนามแม่เหล็ก (ซ้าย -> ขวา) อย่างสมมาตร 2 ตำแหน่ง (ขาเข้าและขาออก)
+                    const arrowPositions = [0.22, 0.78];
+                    arrowPositions.forEach((tPos) => {
+                        const idx = Math.floor(points.length * tPos);
+                        if (idx > 1 && idx < points.length - 2) {
+                            const pPrev = points[idx - 1];
+                            const pNext = points[idx + 1];
+                            const angle = Math.atan2(pNext.y - pPrev.y, pNext.x - pPrev.x);
+                            drawArrowHead(fluxCtx, points[idx].x, points[idx].y, angle, 5.5, lineColor);
+                        }
+                    });
+                });
+            }
+
+            // วาดรัศมีเรืองแสงรอบก้อนตัวนำยวดยิ่งเมื่ออยู่ในสถานะ Meissner Effect
+            if (isSuper) {
+                const glow = fluxCtx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.35);
+                glow.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+                glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                fluxCtx.fillStyle = glow;
+                fluxCtx.beginPath();
+                fluxCtx.arc(cx, cy, R * 1.35, 0, Math.PI * 2);
+                fluxCtx.fill();
+            }
+
+            // วาดก้อนสารตัวนำตรงกลาง (ซ้อนทับเมื่อ T < Tc เพื่อความคมชัด, โปร่งแสงเล็กน้อยเมื่อ T > Tc เพื่อให้เห็นเส้นทะลุผ่านชัดเจน)
+            fluxCtx.beginPath();
+            fluxCtx.arc(cx, cy, R, 0, Math.PI * 2);
+            fluxCtx.fillStyle = isSuper ? '#082f49' : 'rgba(30, 41, 59, 0.72)';
+            fluxCtx.fill();
+            fluxCtx.strokeStyle = isSuper ? '#38bdf8' : '#94a3b8';
+            fluxCtx.lineWidth = 2.5;
+            fluxCtx.stroke();
+
+            // วาดเส้นแรงแม่เหล็กส่วนที่ทะลุผ่านภายในก้อนตัวนำซ้ำแบบจางๆ เมื่อ T > Tc เพื่อให้เห็นภาพการทะลุผ่านชัดเจนยิ่งขึ้น
+            if (!isSuper && halfLines > 0) {
+                fluxCtx.save();
+                fluxCtx.beginPath();
+                fluxCtx.arc(cx, cy, R - 1.5, 0, Math.PI * 2);
+                fluxCtx.clip();
+
+                const maxOffset = H * 0.41;
+                fluxCtx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+                fluxCtx.lineWidth = 1.75;
+                for (let k = 0; k < halfLines; k++) {
+                    const frac = (k + 0.55) / halfLines;
+                    const y0 = frac * maxOffset;
+                    [-y0, y0].forEach((offset) => {
+                        fluxCtx.beginPath();
+                        fluxCtx.moveTo(cx - R, cy + offset);
+                        fluxCtx.lineTo(cx + R, cy + offset);
+                        fluxCtx.stroke();
+                    });
+                }
+                fluxCtx.restore();
+            }
+
+            // ป้ายข้อความแสดงค่าสนามแม่เหล็กภายในก้อนตัวนำ
+            fluxCtx.save();
+            fluxCtx.fillStyle = isSuper ? 'rgba(8, 47, 73, 0.85)' : 'rgba(15, 23, 42, 0.78)';
+            const pillW = 54;
+            const pillH = 22;
+            fluxCtx.beginPath();
+            fluxCtx.roundRect(cx - pillW / 2, cy - pillH / 2, pillW, pillH, 6);
+            fluxCtx.fill();
+
+            fluxCtx.fillStyle = isSuper ? '#7dd3fc' : '#fde68a';
+            fluxCtx.font = 'bold 11px Prompt, sans-serif';
+            fluxCtx.textAlign = 'center';
+            fluxCtx.textBaseline = 'middle';
+            fluxCtx.fillText(isSuper ? 'B = 0' : (B === 0 ? 'B = 0' : 'B > 0'), cx, cy + 0.5);
+            fluxCtx.restore();
+        }
+
+        matSelect.addEventListener('change', updateLabUI);
+        tempSlider.addEventListener('input', updateLabUI);
+        fieldSlider.addEventListener('input', updateLabUI);
+
+        window.addEventListener('load', () => {
+            renderGlossary();
+            renderFAQ();
+            updateLabUI();
+        });
+        window.addEventListener('resize', updateLabUI);
+    </script>
+</body>
+</html>
